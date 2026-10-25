@@ -81,7 +81,7 @@ HMR用于新任务；切换已有普通质量轨迹应另建任务并重新生�
 
 “04 量化计算”可选择 Gaussian 或 ORCA；Gaussian 原输入设置保留，ORCA 输出独立的 `dna.inp`、`orca.json.conf` 和原子映射。ORCA 单点正常结束后，在同目录执行 `orca_2json dna.gbw -json`，导出完整 MO、轨道能量、基组和 S 矩阵。本机检查与打包 ORCA JSON 另需 `ijson`。
 
-“05 DoS 与结果”分别保存 `dos_v2`（Gaussian）和 `dos_v2_orca`（ORCA）的状态。两条路径共用 V2 求解及后处理；ORCA 用完整 MO 重建正交 Hamiltonian，不把 core H-Matrix 当作收敛 Fock。现有 ORCA 路径为球谐5D、B3LYP、CPCM或SMD，Gaussian 路径为6D、Gaussian B3LYP和IEFPCM；同一后处理不意味着两者的电子结构等价。
+“05 DoS 与结果”分别保存 `dos_v2`（Gaussian）和 `dos_v2_orca`（ORCA）的状态。两条路径共用 V2 求解及后处理；ORCA 用完整 MO 重建正交 Hamiltonian，不把 core H-Matrix 当作收敛 Fock。现有 ORCA 路径为球谐5D、B3LYP/G（Gaussian 定义，VWN3）、CPCM或SMD，Gaussian 路径为6D、Gaussian B3LYP和IEFPCM；同一后处理不意味着两者的电子结构等价。
 
 回传整个 `results_c64` 或 `results_c128` 后，点击“载入已有计算包 / 结果”，选择计算包根目录或结果目录。工作台自动定位所属 DNA 任务、选择量化程序并核验，然后可生成 Figure 3a–d；不要把计算包当作原始矩阵目录重新检查。目录需位于原 DNA 任务下，并保留任务的 `workflow.json`。选择计算包根目录时优先使用其 `results_c64`；查看另一精度时直接选择对应结果目录。
 

@@ -48,11 +48,6 @@ class VmdWorkflowTests(unittest.TestCase):
             self.assertTrue((output / "vmd.stdout.log").is_file())
             self.assertTrue((output / "workflow.log").is_file())
 
-    def test_console_declares_namespace_before_its_context_variables(self) -> None:
-        script = vmd_workflow._console_script(Path("C:/job/dna.pdb"), Path("C:/job/dna_whole.xtc"),
-                                              Path("C:/out"), Path("C:/user_script.tcl"))
-        self.assertLess(script.index("namespace eval ::vmd_workflow"), script.index("set ::vmd_workflow::job"))
-
     def test_cutoff_must_be_finite(self) -> None:
         self.assertEqual(vmd_workflow.positive_float("2.5"), 2.5)
         for value in ("nan", "inf", "-inf"):
@@ -64,26 +59,6 @@ class VmdWorkflowTests(unittest.TestCase):
         self.assertIn("switch -- $distfunc", cluster_tcl)
         self.assertIn('set fixed_selection "index [join $selected_indices { }]"', cluster_tcl)
         self.assertIn("::vmd_cluster::medoid $molid $fixed_selection $distfunc $members", cluster_tcl)
-
-    def test_console_copies_the_submitted_script_into_its_output(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            job = root / "job"
-            job.mkdir()
-            for name in ("dna.pdb", "dna_whole.xtc"):
-                (job / name).write_text("fixture", encoding="utf-8")
-            original = root / "original_user_script.tcl"
-            original.write_text("puts {local user Tcl}\n", encoding="utf-8")
-            vmd = root / "vmd.exe"
-            vmd.write_text("fixture", encoding="utf-8")
-            output = root / "console_output"
-            args = argparse.Namespace(job=str(job), output=str(output), script_file=str(original), vmd=str(vmd), timeout=1)
-            with patch.object(vmd_workflow, "_run_vmd"):
-                vmd_workflow.run_console(args)
-            self.assertEqual((output / "submitted.tcl").read_text(encoding="utf-8"), "puts {local user Tcl}\n")
-            generated = (output / "run_console.tcl").read_text(encoding="utf-8")
-            self.assertIn("submitted.tcl", generated)
-            self.assertNotIn("original_user_script.tcl", generated)
 
     def test_success_needs_stdout_and_output_marker(self) -> None:
         args = vmd_workflow.build_parser().parse_args(["cluster", "--job", "job", "--output", "out"])

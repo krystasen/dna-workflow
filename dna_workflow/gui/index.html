@@ -135,6 +135,7 @@
     .product-mark { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 7px; color: white; background: #101828; font-size: 12px; font-weight: 750; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     .task-status { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .task-stop { min-height: 30px; padding: 4px 10px; color: var(--danger); font-size: 12px; }
     .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--quiet); }
     .status-dot[data-status="running"] { background: var(--warning); }
     .status-dot[data-status="complete"], .status-dot[data-status="ready"] { background: var(--success); }
@@ -389,7 +390,7 @@
     <div class="workspace">
       <header class="topbar">
         <div class="topbar-product"><span class="product-mark" aria-hidden="true">D</span><p>DNA workflow</p><span id="current-title" class="sr-only">序列与任务</span></div>
-        <div class="task-status" aria-live="polite"><span class="status-dot" id="task-dot" data-status="idle"></span><span id="task-status-text">正在读取服务状态</span></div>
+        <div class="task-status"><span class="status-dot" id="task-dot" data-status="idle"></span><span id="task-status-text" aria-live="polite">正在读取服务状态</span><button class="button quiet task-stop" id="stop-task" type="button" hidden><span class="button-label">停止当前任务</span></button></div>
       </header>
 
       <main>
@@ -418,14 +419,14 @@
                   <details class="setup-details">
                     <summary><span>计算设置</span><span>力场与 MD 参数</span></summary>
                     <div class="details-body">
-                      <div class="field"><label for="md-model">DNA 力场 / 水模型</label><select id="md-model"><option value="charmm36_tip3p">CHARMM36 + CHARMM TIP3P（已有流程）</option><option value="ol21_opc">AMBER OL21 + OPC（实验性转换）</option><option value="ol24_opc">AMBER OL24 + OPC（实验性转换）</option></select><p class="field-help">仅对新任务生效；不会改变已有轨迹或检查点。Amber 分支已通过小体系 TPR 编译，跨引擎能量/力与长期稳定性尚待验证。</p></div>
+                      <div class="field"><label for="md-model">DNA 力场 / 水模型</label><select id="md-model"><option value="charmm36_tip3p">CHARMM36 + CHARMM TIP3P（已有流程）</option><option value="ol21_opc" selected>AMBER OL21 + OPC（默认）</option><option value="ol24_opc">AMBER OL24 + OPC（实验性转换）</option></select><p class="field-help">仅对新任务生效；不会改变已有轨迹或检查点。Amber 分支已通过小体系 TPR 编译，跨引擎能量/力与长期稳定性尚待验证。</p></div>
                       <div class="field" id="charmm-settings"><label for="forcefield">CHARMM36 力场目录</label><div class="input-row"><input class="mono-input" id="forcefield" name="forcefield" value="D:\data\DNA DoS\accept file\charmm36-jul2022.ff" autocomplete="off" required><button class="button quiet" type="button" data-submit data-browse="directory" data-target="forcefield"><span class="button-label">选择目录</span></button></div><p class="field-help">包含 <span class="mono">na.rtp</span> 的 CHARMM36 <span class="mono">.ff</span> 目录。</p></div>
                       <div id="amber-settings" hidden><div class="field"><label for="amber-python">AmberTools Python（WSL 绝对路径）</label><input class="mono-input" id="amber-python" value="/home/chenz/.local/share/dna-amber/env/bin/python"></div><div class="field"><label for="amber-tleap">tLEaP（WSL 绝对路径）</label><input class="mono-input" id="amber-tleap" value="/home/chenz/.local/share/dna-amber/env/bin/tleap"></div><div class="field"><label for="salt-cation">OPC 配套盐</label><select id="salt-cation"><option value="Na+">NaCl</option><option value="K+">KCl</option></select></div><p class="field-help">原子电荷中和与额外盐对分别计算。OPC 为四位点水，不能使用 spc216.gro。首版不支持菱形十二面体，请明确选择其他盒型；octahedron 是截角八面体。仅生成输入，不自动运行 MD。</p></div>
                       <div class="field-grid three">
                       <div class="field"><label for="temperature">温度 / K</label><input id="temperature" name="temperature" type="number" min="1" value="300"></div>
                       <div class="field"><label for="salt">盐浓度 / M</label><input id="salt" name="salt" type="number" min="0" step="0.01" value="0.15"></div>
                       <div class="field"><label for="padding">溶剂边界 / nm</label><input id="padding" name="padding" type="number" min="0" step="0.1" value="1.0"></div>
-                      <div class="field"><label for="box-type">水盒类型</label><select id="box-type" name="box_type"><option value="cubic">cubic</option><option value="dodecahedron" selected>dodecahedron</option><option value="octahedron">octahedron</option><option value="triclinic">triclinic（矩形默认角）</option></select><p class="field-help">仅在创建新任务时提交。既有任务保持原 config；其原默认值已是 dodecahedron。</p></div>
+                      <div class="field"><label for="box-type">水盒类型</label><select id="box-type" name="box_type"><option value="cubic">cubic</option><option value="dodecahedron">dodecahedron</option><option value="octahedron" selected>octahedron</option><option value="triclinic">triclinic（矩形默认角）</option></select><p class="field-help">仅在创建新任务时提交。既有任务保持原 config；新任务默认 octahedron（截角八面体）。</p></div>
                       <div class="field"><label for="nvt-ps">NVT / ps</label><input id="nvt-ps" name="nvt_ps" type="number" min="1" value="100"></div>
                       <div class="field"><label for="npt-ps">NPT / ps</label><input id="npt-ps" name="npt_ps" type="number" min="1" value="100"></div>
                       <div class="field"><label for="md-ns">生产 MD / ns</label><input id="md-ns" name="md_ns" type="number" min="0" step="0.1" value="10"></div>
@@ -533,7 +534,7 @@
             <article class="card">
               <div class="card-title"><div><h4>量化计算准备</h4><p>选用 Gaussian 或 ORCA，对同一份已确认构型进行单点计算。</p></div></div>
               <div class="field-grid">
-                <div class="field full"><label for="quantum-engine">量化程序</label><select id="quantum-engine"><option value="gaussian" selected>Gaussian · 现有 F/S 流程</option><option value="orca">ORCA 6.0.1 · 完整 MO / S 流程</option></select></div>
+                <div class="field full"><label for="quantum-engine">量化程序</label><select id="quantum-engine"><option value="gaussian" selected>Gaussian · 现有 F/S 流程</option><option value="orca">ORCA 6.1.1 · 完整 MO / S 流程</option></select></div>
                 <div class="field full"><label for="gaussian-pdb">选定 PDB 完整路径</label><div class="input-row"><input id="gaussian-pdb" class="mono-input" placeholder="选择已经确认的 selected.pdb" autocomplete="off"><button class="button quiet" type="button" data-submit data-browse="file" data-target="gaussian-pdb"><span class="button-label">选择 PDB</span></button></div><p class="field-help">按后端契约作为 <span class="mono">frame</span> 字段提交，值为完整 PDB 路径而非帧号。</p></div>
                 <div class="field full"><label for="gaussian-job">来源任务目录（可选）</label><input id="gaussian-job" class="mono-input" placeholder="EM 子任务目录，用于模型归属" autocomplete="off"><p class="field-help">代表构型 EM 的子任务目录，核验通过后自动回填。</p></div>
                 <div class="field"><label for="gaussian-time">time_ps</label><input id="gaussian-time" type="number" min="0" step="any" placeholder="对应真实时间（可选）"></div>
@@ -645,7 +646,7 @@
       ];
       const TITLES = { sequence: '序列与任务', md: 'WSL MD 准备', vmd: 'VMD / 构型', gaussian: '量化计算', results: 'DoS 与结果' };
       const API = {
-        state: '/api/state', environment: '/api/environment', jobCreate: '/api/job/create', jobOpen: '/api/job/open', action: '/api/action', browse: '/api/browse'
+        state: '/api/state', environment: '/api/environment', jobCreate: '/api/job/create', jobOpen: '/api/job/open', action: '/api/action', browse: '/api/browse', taskStop: '/api/task/stop'
       };
       const NEW_DIRECTORY_TARGETS = {
         'gaussian-output': ['Gaussian 输出目录', 'gaussian_input'],
@@ -720,7 +721,7 @@
       }
 
       function stateLabel(value) {
-        return ({ complete: '完成', ready: '就绪', blocked: '待处理', running: '进行中', succeeded: '完成', failed: '失败', error: '错误', pending: '待执行', not_checked: '尚未检测', unavailable: '不可用', unverified: '尚未验证', prepared: 'TPR 已准备', returned: '待核验', verified: '已验证' })[value] || value || '待执行';
+        return ({ complete: '完成', ready: '就绪', blocked: '待处理', running: '进行中', succeeded: '完成', failed: '失败', stopped: '已停止', error: '错误', pending: '待执行', not_checked: '尚未检测', unavailable: '不可用', unverified: '尚未验证', prepared: 'TPR 已准备', returned: '待核验', verified: '已验证' })[value] || value || '待执行';
       }
 
       function setText(id, value, fallback = '未返回') {
@@ -960,7 +961,7 @@
         $('#orca-solvent-field').hidden = !orca;
         $('#gaussian-action').dataset.action = engine;
         $('#gaussian-action .button-label').textContent = orca ? '准备 ORCA 输入' : '准备 Gaussian 输入';
-        $('#quantum-method-note').textContent = orca ? 'ORCA：B3LYP/6-31G(d,p)、球谐5D、RIJCOSX；计算后运行 orca_2json dna.gbw -json 导出完整 MO 和 S。' : 'Gaussian：B3LYP/6-31G(d,p)、6D、IEFPCM water，保留原有矩阵输出。';
+        $('#quantum-method-note').textContent = orca ? 'ORCA：B3LYP/G（Gaussian 的 B3LYP 定义，VWN3）/6-31G(d,p)、球谐5D、RIJCOSX；计算后运行 orca_2json dna.gbw -json 导出完整 MO 和 S。' : 'Gaussian：B3LYP/6-31G(d,p)、6D、IEFPCM water，保留原有矩阵输出。';
         NEW_DIRECTORY_TARGETS['gaussian-output'] = [orca ? 'ORCA 输出目录' : 'Gaussian 输出目录', `${engine}_input`];
         const output = $('#gaussian-output');
         if (app.state.job?.path && !output.dataset.dirty) output.value = joinPath(app.state.job.path, `${engine}_input`);
@@ -1123,6 +1124,21 @@
         const status = task && task.status ? String(task.status).toLowerCase() : 'idle';
         $('#task-dot').dataset.status = status;
         $('#task-status-text').textContent = task ? `${DOS_ACTION_LABELS[task.action] || task.action || '任务'} · ${stateLabel(status)}` : '待命';
+        const stop = $('#stop-task');
+        stop.hidden = status !== 'running';
+        stop.disabled = Boolean(task?.stop_requested);
+        $('.button-label', stop).textContent = task?.stop_requested ? '正在停止' : '停止当前任务';
+      }
+
+      async function stopTask() {
+        if (!window.confirm('停止当前任务？本步骤输出可能不完整，需要重新运行该步骤。')) return;
+        try {
+          app.state = await api(API.taskStop, { method: 'POST', body: '{}' });
+          renderState();
+          toast('已请求停止当前任务。');
+        } catch (error) {
+          toast(error.message, 'error');
+        }
       }
 
       function renderJobPath() {
@@ -1612,6 +1628,7 @@
         $('#trajectory-to-vmd').addEventListener('click', () => activateTab('vmd', true));
         $('#job-form').addEventListener('submit', createJob);
         $('#md-model').addEventListener('change', updateMdModel);
+        $('#stop-task').addEventListener('click', stopTask);
         $('#md-integration').addEventListener('change', renderJobPath);
         $('#open-job').addEventListener('click', () => openJob($('#open-job')));
         $('#dos-load-existing').addEventListener('click', () => openJob($('#dos-load-existing')));

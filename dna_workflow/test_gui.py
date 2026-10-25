@@ -4,9 +4,11 @@ from __future__ import annotations
 import http.client
 import json
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -162,6 +164,7 @@ class GuiApiTest(unittest.TestCase):
             self.assertTrue(gjf.endswith("\ndna.mat\n\n"))
             self.assertIn("gaussian_atom_1based", (job / "gau/atom_mapping.csv").read_text())
             inp = (job / "orca/dna.inp").read_text()
+            self.assertIn("! SP B3LYP/G 6-31G(d,p)", inp)
             self.assertIn("%maxcore 1536", inp)
             self.assertIn('SMDsolvent "water"', inp)
             self.assertIn("* xyz 0 1", inp)
@@ -233,6 +236,28 @@ class GuiApiTest(unittest.TestCase):
         status, data = self.request("/api/action", {"action": "solvate"})
         self.assertEqual(status, 409)
         self.assertIn("Open an existing job", data["error"])
+
+    def test_stop_ends_the_whole_task_process_tree(self):
+        status, _ = self.request("/api/task/stop", {})
+        self.assertEqual(status, 409)
+        with tempfile.TemporaryDirectory() as tmp:
+            pid_file = Path(tmp) / "grandchild.pid"
+            child = ("import subprocess, sys, time; "
+                     "g = subprocess.Popen([sys.executable, '-c', 'import time; time.sleep(60)']); "
+                     "open(sys.argv[1], 'w').write(str(g.pid)); time.sleep(60)")
+            self.app._start("cluster", lambda task_id: self.app._run(task_id, [sys.executable, "-c", child, str(pid_file)]))
+            deadline = time.monotonic() + 20
+            while not (pid_file.is_file() and pid_file.read_text()) and time.monotonic() < deadline:
+                time.sleep(0.1)
+            grandchild = pid_file.read_text()
+            status, _ = self.request("/api/task/stop", {})
+            self.assertEqual(status, 200)
+            while self.app.state()["task"]["status"] == "running" and time.monotonic() < deadline:
+                time.sleep(0.1)
+            self.assertEqual(self.app.state()["task"]["status"], "stopped")
+            listed = subprocess.run(["tasklist", "/FI", f"PID eq {grandchild}", "/NH"],
+                                    capture_output=True, text=True).stdout
+            self.assertNotIn(grandchild, listed)
 
     def test_reopen_clears_old_failure_but_keeps_missing_return_blocked(self):
         with tempfile.TemporaryDirectory() as tmp:

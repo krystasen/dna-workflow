@@ -26,14 +26,6 @@ def fails(fn, error):
 def main():
     with tempfile.TemporaryDirectory(prefix="md_extensions_test_") as temporary:
         root = Path(temporary)
-        gro = root / "box.gro"
-        gro.write_text("test\n6\n" + "".join(gro_line(1, "SOL", name, i) for i, name in enumerate(("OW", "HW1", "HW2", "OW", "HW1", "HW2"), 1))
-                       + "2 3 4 0.1 0.2 0.3 0.4 0.5 0.6\n", encoding="ascii")
-        total, waters, water_atoms, vectors, volume = ext._gro_summary(gro)
-        assert (total, waters, water_atoms) == (6, 1, 6)
-        assert vectors == [[2.0, 0.1, 0.2], [0.3, 3.0, 0.4], [0.5, 0.6, 4.0]]
-        assert abs(volume - 23.156) < 1e-9
-
         topol = root / "topol.top"
         (root / "topol_DNA_chain_A.itp").write_text("[ moleculetype ]\nDNA_real 3\n", encoding="ascii")
         topol.write_text('#include "ff.itp"\n#include "topol_DNA_chain_A.itp"\n#ifdef POSRES_WATER\n#include "tip3p.itp"\n#endif\n[ molecules ]\nDNA_real 1\nSOL 5\nSOD 2\n', encoding="utf-8")
@@ -83,7 +75,7 @@ def main():
             ext.prepare_relax(SimpleNamespace(job=parent, frame=frame, output=root / "prepared", gmx="gmx", padding=1.5, salt=0.15, box_type="dodecahedron"))
         assert [parts[0] for parts in calls] == ["editconf", "solvate", "grompp", "genion"]
         assert all(parts[0] != "mdrun" for parts in calls)
-    print("PASS md_extensions: frame DNA selection, environment-free topology, triclinic volume, EM-return gate, prepare-only no mdrun")
+    print("PASS md_extensions: frame DNA selection, environment-free topology, EM-return gate, prepare-only no mdrun")
 
 
 if __name__ == "__main__":

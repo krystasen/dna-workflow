@@ -1,23 +1,21 @@
-"""Box comparison and representative-frame relaxation helpers for DNA jobs.
+"""Representative-frame relaxation helpers for DNA jobs.
 
 These commands prepare inputs only.  They never call ``gmx mdrun``.
 """
 from __future__ import annotations
 
 import argparse
-import csv
 from dataclasses import replace
 import json
 import math
 from pathlib import Path
 import re
 import shutil
-import subprocess
 import tempfile
 from types import SimpleNamespace
 
 import md_pipeline as md
-from dna_workflow import ENVIRONMENT, pdb_text, read_pdb, restore_identity, save_json, select_dna_atoms, validate_dna, validate_job_dna, MD_MODELS
+from dna_workflow import pdb_text, read_pdb, restore_identity, save_json, select_dna_atoms, validate_dna, validate_job_dna, MD_MODELS
 from modified_bases import snapshot_library, library_root
 
 
@@ -30,101 +28,6 @@ def _require_new_directory(path: Path) -> Path:
         raise FileExistsError(f"Refusing to overwrite existing output directory: {path}")
     path.mkdir(parents=True)
     return path
-
-
-def _run(gmx: str, parts: list[str], cwd: Path, log: Path) -> None:
-    argv = [gmx, *map(str, parts)]
-    completed = subprocess.run(argv, cwd=cwd, text=True, encoding="utf-8", errors="replace",
-                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    log.write_text("$ " + " ".join(argv) + "\n" + completed.stdout, encoding="utf-8")
-    if completed.returncode:
-        raise subprocess.CalledProcessError(completed.returncode, argv, output=completed.stdout)
-
-
-def _gro_summary(path: Path) -> tuple[int, int, int, list[list[float]], float]:
-    lines = path.read_text(encoding="utf-8").splitlines()
-    try:
-        total = int(lines[1])
-    except (IndexError, ValueError) as exc:
-        raise ValueError(f"Invalid GRO atom count: {path}") from exc
-    if len(lines) != total + 3:
-        raise ValueError(f"Incomplete GRO file: {path}")
-    water_atoms = 0
-    water_molecules = 0
-    previous_water = None
-    for line in lines[2:2 + total]:
-        residue = line[5:10].strip().upper()
-        if residue not in {"SOL", "HOH", "WAT", "TIP3"}:
-            previous_water = None
-            continue
-        water_atoms += 1
-        key = (line[:5], residue)
-        if key != previous_water:
-            water_molecules += 1
-            previous_water = key
-    values = [float(value) for value in lines[-1].split()]
-    if len(values) == 3:
-        vectors = [[values[0], 0.0, 0.0], [0.0, values[1], 0.0], [0.0, 0.0, values[2]]]
-    elif len(values) == 9:
-        vectors = [[values[0], values[3], values[4]], [values[5], values[1], values[6]],
-                   [values[7], values[8], values[2]]]
-    else:
-        raise ValueError(f"Invalid GRO box vectors in {path}")
-    volume = abs(sum(vectors[0][i] * (vectors[1][(i + 1) % 3] * vectors[2][(i + 2) % 3]
-                                      - vectors[1][(i + 2) % 3] * vectors[2][(i + 1) % 3])
-                     for i in range(3)))
-    if not math.isfinite(volume) or volume <= 0:
-        raise ValueError(f"Non-positive GRO box volume in {path}")
-    return total, water_molecules, water_atoms, vectors, volume
-
-
-def compare_boxes(args) -> dict:
-    """Run editconf/solvate for each supported GROMACS box shape, before salt addition."""
-    job = args.job.resolve()
-    topology = job / "topology.pdb"
-    if not topology.is_file():
-        raise FileNotFoundError(f"Missing topology.pdb: {topology}")
-    if not math.isfinite(args.padding) or args.padding <= 0:
-        raise ValueError("padding must be a positive number in nm")
-    output = _require_new_directory(args.output)
-    dna = [atom for atom in read_pdb(topology) if atom.residue not in ENVIRONMENT]
-    if len(dna) != len(read_pdb(topology)):
-        raise ValueError("topology.pdb contains environment residues; compare from the DNA-only topology reference")
-    rows = []
-    try:
-        for box_type in BOX_TYPES:
-            folder = output / box_type
-            folder.mkdir()
-            boxed = folder / "boxed.gro"
-            solvated = folder / "solvated.gro"
-            _run(args.gmx, ["editconf", "-f", str(topology), "-o", str(boxed), "-c", "-d", str(args.padding),
-                            "-bt", box_type], job, folder / "editconf.log")
-            # No -p: this keeps the source job's topol.top untouched and this is deliberately pre-salt.
-            _run(args.gmx, ["solvate", "-cp", str(boxed), "-cs", "spc216.gro", "-o", str(solvated)],
-                 job, folder / "solvate.log")
-            total, waters, water_atoms, vectors, volume = _gro_summary(solvated)
-            rows.append({"box_type": box_type, "V_nm3": volume, "DNA_atoms": len(dna),
-                         "water_molecules": waters, "water_atoms": water_atoms, "total_atoms": total,
-                         "box_vectors": vectors, "salt_added": False})
-    except Exception:
-        save_json(output / "report.json", {"operation": "compare_boxes", "status": "failed", "job": str(job),
-                                            "topology_pdb": str(topology), "padding_nm": args.padding,
-                                            "salt_added": False, "comparisons": rows})
-        raise
-    report = {"operation": "compare_boxes", "status": "complete", "job": str(job),
-              "topology_pdb": str(topology), "padding_nm": args.padding, "gmx": args.gmx,
-              "salt_added": False, "salt_note": "Pre-salt solvation only; no genion step was run.",
-              "comparisons": rows,
-              "validation": "Each row is from actual GROMACS editconf then solvate using the same topology.pdb; source topol.top was not supplied or modified."}
-    save_json(output / "report.json", report)
-    with (output / "box_comparison.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=["box_type", "V_nm3", "DNA_atoms", "water_molecules",
-                                                     "water_atoms", "total_atoms", "box_vectors", "salt_added"])
-        writer.writeheader()
-        for row in rows:
-            writer.writerow({**row, "box_vectors": json.dumps(row["box_vectors"])})
-    print(json.dumps(report, ensure_ascii=False))
-    return report
 
 
 def _dna_topology_text(source: Path) -> str:
@@ -361,12 +264,6 @@ def verify_relax(args) -> dict:
 def parser() -> argparse.ArgumentParser:
     root = argparse.ArgumentParser(description=__doc__)
     sub = root.add_subparsers(dest="command", required=True)
-    p = sub.add_parser("compare_boxes", help="Compare pre-salt GROMACS solvent boxes without changing the source job")
-    p.add_argument("--job", type=Path, required=True)
-    p.add_argument("--output", type=Path, required=True)
-    p.add_argument("--gmx", required=True)
-    p.add_argument("--padding", type=float, default=1.5)
-    p.set_defaults(func=compare_boxes)
     p = sub.add_parser("prepare_relax", help="Re-solvate and prepare unrestrained EM for one representative all-atom frame")
     p.add_argument("--job", type=Path, required=True)
     p.add_argument("--frame", type=Path, required=True)

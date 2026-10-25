@@ -1,10 +1,9 @@
-"""Run local VMD text sessions for DNA console scripts and RMSD clustering."""
+"""Run local VMD text sessions for DNA RMSD clustering."""
 from __future__ import annotations
 
 import argparse
 import math
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 
@@ -116,38 +115,6 @@ def _cluster_script(job: Path, pdb: Path, xtc: Path, output: Path, args: argpars
     ))
 
 
-def _console_script(pdb: Path, xtc: Path, output: Path, script_file: Path) -> str:
-    return "\n".join((
-        "namespace eval ::vmd_workflow { variable job; variable output; variable dna_mol -1 }",
-        _assignment("::vmd_workflow::job", str(pdb.parent)),
-        _assignment("::vmd_workflow::output", str(output)),
-        _assignment("workflow_pdb", str(pdb)),
-        _assignment("workflow_xtc", str(xtc)),
-        _assignment("workflow_user_script", str(script_file)),
-        "proc ::vmd_workflow::write_success {} {",
-        "    set handle [open [file join $::vmd_workflow::output SUCCESS] w]",
-        "    puts $handle {action=console}",
-        "    close $handle",
-        "}",
-        "proc workflow_fail {message} {",
-        "    puts stderr \"__VMD_WORKFLOW_ERROR__ $message\"",
-        "    exit 1",
-        "}",
-        "if {[catch {",
-        "    set ::vmd_workflow::dna_mol [mol new $workflow_pdb type pdb waitfor all]",
-        "    animate delete beg 0 end 0 $::vmd_workflow::dna_mol",
-        "    mol addfile $workflow_xtc type xtc waitfor all molid $::vmd_workflow::dna_mol",
-        "    source $workflow_user_script",
-        "    ::vmd_workflow::write_success",
-        "} workflow_error]} {",
-        "    workflow_fail $workflow_error",
-        "}",
-        f"puts {SUCCESS_TEXT}",
-        "exit",
-        "",
-    ))
-
-
 def _write_logs(output: Path, argv: list[str], stdout: str, stderr: str, returncode: int | None) -> None:
     _write(output / "vmd.stdout.log", stdout)
     _write(output / "vmd.stderr.log", stderr)
@@ -198,24 +165,6 @@ def run_cluster(args: argparse.Namespace) -> None:
     print(f"Cluster outputs: {output}")
 
 
-def run_console(args: argparse.Namespace) -> None:
-    job, pdb, xtc = _prepare_job(args.job)
-    script_file = Path(args.script_file).expanduser().resolve()
-    if not script_file.is_file():
-        raise ValueError(f"Tcl script was not found: {script_file}")
-    output = _reserve_output(args.output)
-    vmd = _vmd_path(args.vmd)
-    submitted = output / "submitted.tcl"
-    shutil.copyfile(script_file, submitted)
-    _write(output / "console_context.txt", "session=independent VMD text session\n"
-           "note=This is Tcl execution in VMD, not a Tk window embedded in the web GUI.\n"
-           f"job={job}\nscript_file={script_file}\nsubmitted_script={submitted}\n")
-    script = output / "run_console.tcl"
-    _write(script, _console_script(pdb, xtc, output, submitted))
-    _run_vmd(vmd, script, job, output, args.timeout)
-    print(f"Console outputs: {output}")
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -235,14 +184,6 @@ def build_parser() -> argparse.ArgumentParser:
     cluster.add_argument("--vmd", default=str(DEFAULT_VMD))
     cluster.add_argument("--timeout", type=positive_int, default=DEFAULT_TIMEOUT)
     cluster.set_defaults(func=run_cluster)
-
-    console = commands.add_parser("console", help="run an explicitly selected local Tcl script in a fresh VMD text session")
-    console.add_argument("--job", required=True, help="directory containing dna.pdb and dna_whole.xtc")
-    console.add_argument("--output", required=True, help="new output directory")
-    console.add_argument("--script-file", required=True, help="local Tcl file chosen explicitly by the GUI user")
-    console.add_argument("--vmd", default=str(DEFAULT_VMD))
-    console.add_argument("--timeout", type=positive_int, default=DEFAULT_TIMEOUT)
-    console.set_defaults(func=run_console)
     return parser
 
 

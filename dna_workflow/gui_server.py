@@ -47,7 +47,8 @@ DEFAULTS = {
     "xtc_ps": 10.0,
     "padding": 1.5,
     "seed": 20260905,
-    "md_model": "charmm36_tip3p",
+    "md_model": "ol21_opc",
+    "box_type": "octahedron",
     "md_integration": "standard_2fs",
     "amber_tleap": AMBER_ENV + "/bin/tleap",
     "amber_python": AMBER_ENV + "/bin/python",
@@ -122,6 +123,7 @@ class App:
         }
         self.job: Path | None = None
         self.task: dict | None = None
+        self.process: subprocess.Popen | None = None
         self.dos_engine = "gaussian"
 
     def state(self) -> dict:
@@ -339,14 +341,32 @@ class App:
 
     def _run(self, task_id: str, argv: list[str], cwd: Path = HERE) -> None:
         self._append(task_id, "$ " + subprocess.list2cmdline(argv) + "\n")
-        proc = subprocess.Popen(argv, cwd=cwd, text=True, encoding="utf-8", errors="replace", bufsize=1,
-                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        with self.lock:
+            if self.task and self.task.get("stop_requested"):
+                raise RuntimeError("Task was stopped.")
+            proc = subprocess.Popen(argv, cwd=cwd, text=True, encoding="utf-8", errors="replace", bufsize=1,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+            self.process = proc
         assert proc.stdout is not None
         for line in proc.stdout:
             self._append(task_id, line)
+        proc.stdout.close()
         code = proc.wait()
+        with self.lock:
+            self.process = None
         if code:
             raise RuntimeError(f"Command failed with exit code {code}.")
+
+    def stop_task(self) -> None:
+        with self.lock:
+            if not self.task or self.task["status"] != "running":
+                raise APIError("当前没有正在运行的任务。", 409)
+            self.task["stop_requested"] = True
+            proc = self.process
+        if proc is not None:
+            # /T also ends wsl.exe's Linux children (gmx) and VMD started by the task.
+            subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     def _wsl_path(self, distribution: str, path: Path) -> str:
         proc = subprocess.run(["wsl.exe", "-d", distribution, "--exec", "wslpath", "-a", "-u", str(path)],
@@ -388,6 +408,14 @@ class App:
             try:
                 work(task_id)
             except Exception as exc:  # The state API must show a clear failure, not infer success from files.
+                with self.lock:
+                    stopped = bool(self.task and self.task["id"] == task_id and self.task.get("stop_requested"))
+                if stopped:
+                    message = "已停止当前任务；本步骤输出可能不完整，请勿直接使用。"
+                    self._append(task_id, message + "\n")
+                    with self.lock:
+                        self.task.update(status="stopped", error=message)
+                    return
                 self._append(task_id, f"ERROR: {exc}\n")
                 with self.lock:
                     if self.task and self.task["id"] == task_id:
@@ -809,6 +837,9 @@ class Handler(BaseHTTPRequestHandler):
                 response = self.app.state()
             elif path == "/api/action":
                 self.app.action(payload)
+                response = self.app.state()
+            elif path == "/api/task/stop":
+                self.app.stop_task()
                 response = self.app.state()
             elif path == "/api/browse":
                 response = {"path": self.app.browse(payload)}

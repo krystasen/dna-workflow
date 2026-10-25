@@ -421,7 +421,7 @@ def quantum_input(args, engine="gaussian") -> None:
     if args.dispersion != "none":
         route += " EmpiricalDispersion=" + args.dispersion
     if engine == "orca":
-        route = "! SP B3LYP 6-31G(d,p) TightSCF RIJCOSX def2/J"
+        route = "! SP B3LYP/G 6-31G(d,p) TightSCF RIJCOSX def2/J"
         route += {"none": "", "GD3": " D3ZERO", "GD3BJ": " D3BJ"}[args.dispersion]
         if args.solvent == "cpcm":
             route += " CPCM(Water)"
@@ -467,7 +467,8 @@ def quantum_input(args, engine="gaussian") -> None:
               "validation": f"Geometry, DNA composition, atom order and charge checked; {'ORCA' if engine == 'orca' else 'Gaussian'} not executed"})
     if engine == "orca":
         (output / "README.md").write_text(
-            "# ORCA 6.0.1 DNA 单点\n\n"
+            "# ORCA 6.1.1 DNA 单点\n\n"
+            "泛函为 B3LYP/G，即 Gaussian 的 B3LYP 定义（VWN3），与 Gaussian 路径一致。\n\n"
             "运行 `orca dna.inp > dna.out`。正常结束后，在同目录保留 orca.json.conf，运行 "
             "`orca_2json dna.gbw -json`。\n\n"
             "回传 dna.json、dna.out，以及本目录原有的 dna.inp、dna_selected.pdb 和 atom_mapping.csv。"
