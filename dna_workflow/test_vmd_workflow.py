@@ -86,12 +86,14 @@ class VmdWorkflowTests(unittest.TestCase):
             self.assertNotIn("original_user_script.tcl", generated)
 
     def test_success_needs_stdout_and_output_marker(self) -> None:
+        args = vmd_workflow.build_parser().parse_args(["cluster", "--job", "job", "--output", "out"])
         with tempfile.TemporaryDirectory() as temporary:
             output = Path(temporary)
             (output / "SUCCESS").write_text("action=cluster\n", encoding="utf-8")
             result = subprocess.CompletedProcess(["vmd"], 0, vmd_workflow.SUCCESS_TEXT + "\n", "")
-            with patch.object(vmd_workflow.subprocess, "run", return_value=result):
-                vmd_workflow._run_vmd(Path("vmd.exe"), output / "run.tcl", output, output, 1)
+            with patch.object(vmd_workflow.subprocess, "run", return_value=result) as run:
+                vmd_workflow._run_vmd(Path("vmd.exe"), output / "run.tcl", output, output, args.timeout)
+            self.assertEqual(run.call_args.kwargs["timeout"], 5400)
             self.assertEqual((output / "vmd_startup.tcl").read_text(encoding="utf-8"), "")
 
 

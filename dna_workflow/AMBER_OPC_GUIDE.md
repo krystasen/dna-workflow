@@ -63,6 +63,20 @@ O6-CM按羧酸根核苷−1e处理，DNA内部残基−2e。27bp双链含一个�
 - `md_extensions.py`：主导构型再溶剂化和 EM 子任务。
 - `gui_server.py`、`gui/index.html`：GUI 模型选择及环境检查。
 
+## 可选 HMR · 4 fs（2026-10-23）
+
+新建任务时，在“计算设置 → MD 积分方案”选择“标准质量 · 2 fs”（默认）或“HMR · 4 fs 生产采样”。旧任务缺省按标准质量处理；界面选择不会改写已创建任务的配置、MDP、TPR或检查点。
+
+HMR通过GROMACS 2024+的 `mass-repartition-factor = 3` 在生成TPR时生效，不修改库内拓扑。NVT/NPT以2 fs运行，生产MD以4 fs运行，各动力学阶段使用相同重分配质量，从NVT开始生成匹配速度。氢质量约3.024 u，质量从相连重原子扣除；水也参与，OPC零质量虚拟位点保持不变。不要再对拓扑叠加ParmEd HMR。
+
+100 ns生产采样由5000万步变为2500万步；10 ps轨迹间隔由5000步变为2500步，能量/日志输出仍为每1 ps。创建任务时按实际步长检查时长整除关系。准备HMR TPR及回传时均检查TPR记录的质量重分配因子，防止旧版GROMACS忽略该参数。
+
+HMR用于新任务；切换已有普通质量轨迹应另建任务并重新生成速度、平衡。4 fs的稳定性与构象分布需按具体体系对照2 fs验证，特别关注损伤位点χ、ε/ζ、碱基配对、堆积及簇占比。不提供5 fs作为默认选项，也不把HMR轨迹的速率或氢键寿命当作普通质量动力学。后续Gaussian/ORCA单点仍使用真实元素，不传入MD的人工质量。
+
+依据：[GROMACS 2025.4 HMR参数](https://manual.gromacs.org/2025.4/user-guide/mdp-options.html#mdp-mass-repartition-factor)；[OL21/OPC等DNA力场评估中的4 fs HMR生产模拟](https://pmc.ncbi.nlm.nih.gov/articles/PMC10339676/)。
+
+本机验证：57项单元/API回归测试及独立EM子流程检查通过；浏览器选择HMR并真实创建任务通过。现有12bp、8-oxoG、OL21/OPC体系副本已分别编译普通质量NVT、HMR NVT和HMR MD的TPR，确认每个分子总质量守恒、全部氢质量3.024 u、电荷与元素不变、OPC虚拟位点质量为零及HMR平衡/生产质量一致。测试没有执行mdrun，尚未验证长时间4 fs构象统计或服务器加速比。
+
 ## Gaussian / ORCA 与回传结果
 
 “04 量化计算”可选择 Gaussian 或 ORCA；Gaussian 原输入设置保留，ORCA 输出独立的 `dna.inp`、`orca.json.conf` 和原子映射。ORCA 单点正常结束后，在同目录执行 `orca_2json dna.gbw -json`，导出完整 MO、轨道能量、基组和 S 矩阵。本机检查与打包 ORCA JSON 另需 `ijson`。

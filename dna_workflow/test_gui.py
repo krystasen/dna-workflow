@@ -18,6 +18,32 @@ import md_pipeline as md
 
 
 class GuiApiTest(unittest.TestCase):
+    def test_create_hmr_job_persists_profile_and_old_job_stays_standard(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            payload = dict(sequence='ACGT', mode='duplex', output=str(root/'hmr'), md_model='ol21_opc',
+                           box_type='octahedron', temperature=310, salt=.15, nvt_ps=100, npt_ps=1000,
+                           md_ns=100, xtc_ps=10, padding=1.5, seed=42, md_integration='hmr_4fs')
+            def build(task_id, argv, *args):
+                wf.build(wf.parser().parse_args(argv[3:]))
+            with patch.object(self.app, '_start', side_effect=lambda action, work: work('test')), \
+                 patch.object(self.app, '_run', side_effect=build):
+                status, response = self.request('/api/job/create', payload)
+            self.assertEqual(status, 200)
+            self.assertEqual(response['job']['config']['md_integration'], 'hmr_4fs')
+            self.assertEqual(md.mdp_settings(root/'hmr/md.mdp')['nsteps'], '25000000')
+            status, response = self.request('/api/job/create', payload | {'output': str(root/'bad'), 'md_integration': '5fs'})
+            self.assertEqual(status, 400)
+            self.assertFalse((root/'bad').exists())
+            old = root/'old'
+            old.mkdir()
+            (old/'workflow.json').write_text(json.dumps({'strands_5to3': ['AC']}))
+            before = (old/'workflow.json').read_bytes()
+            status, response = self.request('/api/job/open', {'path': str(old)})
+            self.assertEqual(status, 200)
+            self.assertNotIn('md_integration', response['job']['config'])
+            self.assertEqual((old/'workflow.json').read_bytes(), before)
+
     def test_open_package_or_results_loads_owner_engine_and_verifies(self):
         for engine in ("gaussian", "orca"):
             for selected in ("package", "results", "inspect"):

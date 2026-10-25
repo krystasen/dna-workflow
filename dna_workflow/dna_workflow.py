@@ -22,6 +22,7 @@ from modified_bases import (RESIDUE_PARENTS, apply_modifications, expected_resid
                             library_root, snapshot_library, validate_modifications)
 ENVIRONMENT = {"SOL", "HOH", "WAT", "OPC", "TIP3", "SOD", "CLA", "POT", "NA", "CL", "K", "Na+", "K+", "Cl-"}
 MD_MODELS = ("charmm36_tip3p", "ol21_opc", "ol24_opc")
+MD_INTEGRATIONS = ("standard_2fs", "hmr_4fs")
 AMBER_ENV = "/home/chenz/.local/share/dna-amber/env"
 Z = {"H": 1, "C": 6, "N": 7, "O": 8, "P": 15, "Cl": 17}
 
@@ -251,6 +252,10 @@ def build_atoms(seq: str, duplex: bool) -> list[Atom]:
 
 
 def mdp_text(stage: str, cfg: dict) -> str:
+    integration = cfg.get("md_integration", MD_INTEGRATIONS[0])
+    if integration not in MD_INTEGRATIONS:
+        raise ValueError("Unsupported MD integration scheme")
+    hmr = integration == "hmr_4fs"
     common = {"cutoff-scheme": "Verlet", "nstlist": 20, "coulombtype": "PME", "rcoulomb": 1.2,
               "vdwtype": "Cut-off", "vdw-modifier": "Force-switch", "rvdw-switch": 1.0,
               "rvdw": 1.2, "DispCorr": "no", "pbc": "xyz", "pme_order": 4, "fourierspacing": 0.12}
@@ -261,15 +266,20 @@ def mdp_text(stage: str, cfg: dict) -> str:
     if stage == "em":
         settings = {"integrator": "steep", "nsteps": 50000, "emtol": 1000, "emstep": 0.01}
     else:
+        dt = 0.004 if hmr and stage == "md" else 0.002
         duration = cfg["md_ns"] * 1000 if stage == "md" else cfg[stage + "_ps"]
-        settings = {"integrator": "md", "dt": 0.002, "nsteps": round(duration / 0.002),
+        settings = {"integrator": "md", "dt": dt, "nsteps": round(duration / dt),
                     "constraints": "h-bonds", "constraint_algorithm": "lincs", "lincs_order": 4,
                     "lincs_iter": 1, "continuation": "no" if stage == "nvt" else "yes",
                     "tcoupl": "V-rescale", "tc-grps": "System", "tau_t": 1.0, "ref_t": cfg["temperature_K"],
                     "gen_vel": "yes" if stage == "nvt" else "no", "nstxout": 0, "nstvout": 0,
-                    "nstfout": 0, "nstenergy": 500, "nstlog": 500,
-                    "nstxout-compressed": round(cfg["xtc_ps"] / 0.002), "compressed-x-grps": "System",
+                    "nstfout": 0, "nstenergy": round(1 / dt), "nstlog": round(1 / dt),
+                    "nstxout-compressed": round(cfg["xtc_ps"] / dt), "compressed-x-grps": "System",
                     "pcoupl": "no" if stage == "nvt" else "C-rescale"}
+        if hmr:
+            # Keep the same masses from initial velocity generation through production.
+            settings["mass-repartition-factor"] = 3
+            settings["nstcalcenergy"] = round(0.2 / dt)
         if stage != "md":
             settings["define"] = "-DPOSRES"
         if stage == "nvt":
@@ -294,6 +304,9 @@ def build(args) -> None:
     model = getattr(args, "md_model", MD_MODELS[0])
     if model not in MD_MODELS:
         raise ValueError("Unsupported DNA/water model")
+    integration = getattr(args, "md_integration", MD_INTEGRATIONS[0])
+    if integration not in MD_INTEGRATIONS:
+        raise ValueError("Unsupported MD integration scheme")
     modifications = validate_modifications(json.loads(getattr(args, "modifications", "[]")), strands, model)
     amber = model != MD_MODELS[0]
     ff = args.forcefield.resolve() if args.forcefield else None
@@ -312,11 +325,13 @@ def build(args) -> None:
             raise ValueError("Temperature, durations, output interval and padding must be positive.")
     if args.padding < 1.2 or not math.isfinite(args.salt) or args.salt < 0:
         raise ValueError("Use at least 1.2 nm padding and non-negative salt concentration.")
-    for duration in [args.nvt_ps, args.npt_ps, args.md_ns * 1000, args.xtc_ps]:
-        if not math.isclose(duration / 0.002, round(duration / 0.002), abs_tol=1e-6):
-            raise ValueError("Time parameters must be multiples of 0.002 ps.")
+    md_dt = 0.004 if integration == "hmr_4fs" else 0.002
+    for duration, dt in [(args.nvt_ps, 0.002), (args.npt_ps, 0.002),
+                         (args.md_ns * 1000, md_dt), (args.xtc_ps, md_dt)]:
+        if not math.isclose(duration / dt, round(duration / dt), rel_tol=0, abs_tol=1e-6):
+            raise ValueError(f"Time parameters must be multiples of {dt} ps.")
     cfg = {"strands_5to3": strands, "termini": "5OH-3OH", "forcefield": model if amber else ff.name,
-           "md_model": model, "water_model": "OPC" if amber else "CHARMM TIP3P",
+           "md_model": model, "md_integration": integration, "water_model": "OPC" if amber else "CHARMM TIP3P",
            "temperature_K": args.temperature, "nvt_ps": args.nvt_ps, "npt_ps": args.npt_ps,
            "md_ns": args.md_ns, "xtc_ps": args.xtc_ps, "seed": args.seed, "salt_M": args.salt,
            "padding_nm": args.padding, "box_type": args.box_type, "formal_dna_charge": report["charge"],
@@ -482,6 +497,8 @@ def parser():
     mode.add_argument("--partner", help="Second strand written 5' -> 3'; must be reverse complement")
     p.add_argument("--forcefield", type=Path)
     p.add_argument("--md-model", choices=MD_MODELS, default=MD_MODELS[0])
+    p.add_argument("--md-integration", choices=MD_INTEGRATIONS, default=MD_INTEGRATIONS[0],
+                   help="hmr_4fs: mass factor 3 in NVT/NPT/MD; equilibration 2 fs, production 4 fs")
     p.add_argument("--modifications", default="[]", help="JSON list of chain/position/base modification sites")
     p.add_argument("--amber-tleap", default=AMBER_ENV + "/bin/tleap")
     p.add_argument("--amber-python", default=AMBER_ENV + "/bin/python")

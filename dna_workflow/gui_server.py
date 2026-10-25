@@ -16,7 +16,7 @@ from urllib.parse import parse_qs, unquote, urlparse
 import uuid
 import webbrowser
 from md_pipeline import MD_STAGES, return_files, verified_return
-from dna_workflow import MD_MODELS, AMBER_ENV
+from dna_workflow import MD_MODELS, MD_INTEGRATIONS, AMBER_ENV
 from modified_bases import available_bases, validate_modifications
 
 
@@ -48,6 +48,7 @@ DEFAULTS = {
     "padding": 1.5,
     "seed": 20260905,
     "md_model": "charmm36_tip3p",
+    "md_integration": "standard_2fs",
     "amber_tleap": AMBER_ENV + "/bin/tleap",
     "amber_python": AMBER_ENV + "/bin/python",
     "salt_cation": "Na+",
@@ -434,6 +435,9 @@ class App:
         if output.exists():
             raise APIError("output already exists; choose a new empty job directory rather than overwriting a prior job.")
         values = {name: number(payload, name) for name in ("temperature", "salt", "nvt_ps", "npt_ps", "md_ns", "xtc_ps", "padding", "seed")}
+        integration = payload.get("md_integration", MD_INTEGRATIONS[0])
+        if integration not in MD_INTEGRATIONS:
+            raise APIError("请选择标准质量 · 2 fs 或 HMR · 4 fs。")
         box_type = payload.get("box_type", "dodecahedron")
         if box_type not in {"cubic", "dodecahedron", "octahedron", "triclinic"}:
             raise APIError("Unsupported box type.")
@@ -444,7 +448,7 @@ class App:
 
         def work(task_id: str):
             argv = [str(RUNTIME), "-u", str(HERE / "dna_workflow.py"), "build", "--sequence", sequence,
-                    "--md-model", model, "--output", str(output), "--temperature", str(values["temperature"]),
+                    "--md-model", model, "--md-integration", integration, "--output", str(output), "--temperature", str(values["temperature"]),
                     "--salt", str(values["salt"]), "--nvt-ps", str(values["nvt_ps"]), "--npt-ps", str(values["npt_ps"]),
                     "--md-ns", str(values["md_ns"]), "--xtc-ps", str(values["xtc_ps"]), "--padding", str(values["padding"]),
                     "--seed", str(int(values["seed"])), "--box-type", box_type]

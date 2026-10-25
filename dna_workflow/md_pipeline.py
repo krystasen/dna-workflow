@@ -72,6 +72,14 @@ def gro_atoms(path):
     return names
 
 
+def check_mass_repartition(tpr, settings, stage):
+    match = re.search(r"^\s*mass-repartition-factor\s*=\s*([\d.eE+-]+)", tpr, re.M)
+    actual = float(match[1]) if match else 1.0
+    expected = float(settings.get("mass-repartition-factor", 1))
+    if not math.isclose(actual, expected, rel_tol=1e-9):
+        raise ValueError(f"{stage}.tpr mass-repartition-factor={actual} differs from MDP ({expected}); HMR requires GROMACS 2024 or later.")
+
+
 def verify_return(job, stage, command):
     """Verify imported server outputs; never run MD and never depend on a local completion marker."""
     names = [*return_files(stage), f"{stage}.mdp"]
@@ -108,6 +116,7 @@ def verify_return(job, stage, command):
         nsteps, dt = tpr_settings(tpr)
         if not math.isclose(dt, float(settings["dt"]), rel_tol=1e-9):
             raise ValueError(f"{stage}.tpr dt differs from MDP")
+        check_mass_repartition(tpr, settings, stage)
         if "Finished mdrun" not in log:
             raise ValueError(f"{stage}.log lacks Finished mdrun; return completed output or resume on the server")
         checkpoint = command(["dump", "-cp", f"{stage}.cpt"], f"{stage}-verify-cpt", capture=True, echo=False)
@@ -119,7 +128,8 @@ def verify_return(job, stage, command):
         cpt_time = re.search(r"^t\s*=\s*([\d.eE+-]+)", checkpoint, re.M)
         if step < target or not cpt_time or not math.isclose(float(cpt_time[1]), float(fields.get("tinit", 0)) + step * dt, abs_tol=1e-5):
             raise ValueError(f"{stage.upper()} checkpoint incomplete or inconsistent: step {step}/{target}; resume on the server")
-        report.update(step=step, target_steps=target, dt_ps=dt, duration_ps=nsteps * dt)
+        report.update(step=step, target_steps=target, dt_ps=dt, duration_ps=nsteps * dt,
+                      mass_repartition_factor=float(settings.get("mass-repartition-factor", 1)))
     report["files"] = file_state(job, names)
     save_json(job / f"{stage}.verified.json", report)
     print(f"{stage.upper()} 回传核验通过；未运行本机模拟。", flush=True)
@@ -377,6 +387,10 @@ def run(args):
                     require(predecessor + ".cpt")
                     parts += ["-t", predecessor + ".cpt"]
                 command(parts, md_stage + "-grompp")
+                settings = mdp_settings(job / f"{md_stage}.mdp")
+                if float(settings.get("mass-repartition-factor", 1)) > 1:
+                    tpr = command(["dump", "-s", f"{md_stage}.tpr"], md_stage + "-check-hmr", capture=True, echo=False)
+                    check_mass_repartition(tpr, settings, md_stage)
                 saved_mdp.write_text(mdp, encoding="ascii")
             if preparing:
                 print(f"{md_stage}.tpr 已准备（只执行grompp）。请在超算运行: gmx mdrun -deffnm {md_stage}", flush=True)

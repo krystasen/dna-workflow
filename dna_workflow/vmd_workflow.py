@@ -12,7 +12,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 DEFAULT_VMD = Path(r"D:\software\vmd 1.9.3\vmd.exe")
 SUCCESS_TEXT = "__VMD_WORKFLOW_SUCCESS__"
-DEFAULT_TIMEOUT = 900
+DEFAULT_TIMEOUT = 5400
 
 
 def positive_int(value: str) -> int:
