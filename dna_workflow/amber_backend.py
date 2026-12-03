@@ -18,9 +18,10 @@ import sys
 from typing import Any
 from modified_bases import (RESIDUE_PARENTS, expected_residues, load_commands,
                             normalise_residue, validate_modifications)
+from runtime_config import resolve_amber_env
 
 
-AMBER_ENV = "/home/chenz/.local/share/dna-amber/env"
+AMBER_ENV = resolve_amber_env()
 DEFAULT_TLEAP = AMBER_ENV + "/bin/tleap"
 DEFAULT_PYTHON = AMBER_ENV + "/bin/python"
 AMBER_MODELS = {"ol21_opc": "OL21", "ol24_opc": "OL24"}

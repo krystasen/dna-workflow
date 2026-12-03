@@ -6,7 +6,25 @@
 
 ## 1. 客户端接入配置（MCP JSON）
 
-零第三方依赖，直接使用工作台自带 Python 运行时启动：
+零第三方依赖，直接使用工作台 Python 运行时启动：
+
+- **新部署用户（执行 `install.ps1` 后）**：
+
+```json
+{
+  "mcpServers": {
+    "dna-workflow": {
+      "command": "<项目根目录>\\.venv\\Scripts\\python.exe",
+      "args": [
+        "-u",
+        "<项目根目录>\\dna_workflow\\mcp_server.py"
+      ]
+    }
+  }
+}
+```
+
+- **本机历史环境兼容路径**（运行 `install.ps1` 时也会自动打印对应的本机完整 JSON）：
 
 ```json
 {

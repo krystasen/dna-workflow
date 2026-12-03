@@ -8,8 +8,11 @@ import subprocess
 import sys
 
 
+from runtime_config import resolve_vmd
+
+
 HERE = Path(__file__).resolve().parent
-DEFAULT_VMD = Path(r"D:\software\vmd 1.9.3\vmd.exe")
+DEFAULT_VMD = resolve_vmd()
 SUCCESS_TEXT = "__VMD_WORKFLOW_SUCCESS__"
 DEFAULT_TIMEOUT = 5400
 

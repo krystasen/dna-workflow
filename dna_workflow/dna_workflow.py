@@ -20,10 +20,11 @@ HERE = Path(__file__).resolve().parent
 BASES = {"DA", "DC", "DG", "DT"}
 from modified_bases import (RESIDUE_PARENTS, apply_modifications, expected_residues, expected_dna_charge,
                             library_root, snapshot_library, validate_modifications)
+from runtime_config import resolve_amber_env
 ENVIRONMENT = {"SOL", "HOH", "WAT", "OPC", "TIP3", "SOD", "CLA", "POT", "NA", "CL", "K", "Na+", "K+", "Cl-"}
 MD_MODELS = ("charmm36_tip3p", "ol21_opc", "ol24_opc")
 MD_INTEGRATIONS = ("standard_2fs", "hmr_4fs")
-AMBER_ENV = "/home/chenz/.local/share/dna-amber/env"
+AMBER_ENV = resolve_amber_env()
 Z = {"H": 1, "C": 6, "N": 7, "O": 8, "P": 15, "Cl": 17}
 
 

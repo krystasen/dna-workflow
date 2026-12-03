@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dna-workflow"
+version = "2.1.0"
+description = "AMBER OL21/OPC DNA MD workflow GUI, AI MCP server, modified nucleobase library, and Gaussian/ORCA 2D-DoS analyzer"
+readme = ".github/README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "openbabel-wheel>=3.1.1",
+]
+
+[project.optional-dependencies]
+dos = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/krystasen/dna-workflow"
+Repository = "https://github.com/krystasen/dna-workflow.git"
+
+[project.scripts]
+dna-workflow-gui = "dna_workflow.gui_server:main"
+dna-workflow-mcp = "dna_workflow.mcp_server:main"
+dna-workflow-cli = "dna_workflow.dna_workflow:main"
+
+[tool.setuptools]
+py-modules = [
+    "dna_dos_v2",
+    "gaussian_full_dos_11660",
+    "orca_dos_v2",
+    "plot_dna_dos_v2",
+    "plot_figure3_abcd_gaussian_spurious30_v2",
+    "spurious30_v2",
+]
+
+[tool.setuptools.packages.find]
+include = ["dna_workflow*"]

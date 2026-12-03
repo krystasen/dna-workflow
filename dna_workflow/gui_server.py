@@ -18,22 +18,24 @@ import webbrowser
 from md_pipeline import MD_STAGES, return_files, verified_return
 from dna_workflow import MD_MODELS, MD_INTEGRATIONS, AMBER_ENV
 from modified_bases import available_bases, validate_modifications
+from runtime_config import (resolve_dos_python, resolve_gmx, resolve_runtime_python,
+                            resolve_vmd, resolve_wsl_distribution)
 
 
 HERE = Path(__file__).resolve().parent
 GUI = HERE / "gui"
-RUNTIME = Path(r"D:\data\DNA DoS\workflow_runtime\Scripts\python.exe")
-DOS_RUNTIME = Path(r"D:\data\DNA DoS\dos_runtime\Scripts\python.exe")
+RUNTIME = resolve_runtime_python()
+DOS_RUNTIME = resolve_dos_python()
 DOS_SCRIPT = HERE.parent / "dna_dos_v2.py"
-VMD = Path(r"D:\software\vmd 1.9.3\vmd.exe")
+VMD = resolve_vmd()
 MAX_LOG = 200_000
 DEFAULTS = {
     "host": "127.0.0.1",
     "port": 8765,
     "python": str(RUNTIME),
     "dos_python": str(DOS_RUNTIME),
-    "distribution": "Ubuntu-24.04",
-    "gmx": "/opt/gromacs/2025.4/bin/gmx",
+    "distribution": resolve_wsl_distribution(),
+    "gmx": resolve_gmx(),
     "wsl_python": "/usr/bin/python3",
     "vmd": str(VMD),
     "ntmpi": 1,

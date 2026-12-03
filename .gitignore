@@ -1,6 +1,15 @@
 # This repository tracks the workbench, not the surrounding Obsidian vault/data.
 /*
 !/.gitignore
+!/.github/
+/.github/*
+!/.github/README.md
+!/pyproject.toml
+!/requirements-workflow.txt
+!/requirements-dos.txt
+!/install.ps1
+!/setup_wsl.sh
+!/package_release.py
 !/dna_workflow/
 !/dna_dos_v2.py
 !/orca_dos_v2.py

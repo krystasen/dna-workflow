@@ -1,3 +1,3 @@
 @echo off
-"D:\data\DNA DoS\workflow_runtime\Scripts\python.exe" -u "%~dp0gui_server.py" --open-browser
-pause
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0launch_gui.ps1"
+if errorlevel 1 pause
