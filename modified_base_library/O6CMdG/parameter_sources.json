@@ -161,56 +161,6 @@
     "basis": "force-field analogy"
   },
   {
-    "section": "DIHE",
-    "target": [
-      "NC",
-      "CA",
-      "OS",
-      "CT"
-    ],
-    "source_file": "gaff2.dat",
-    "source_types": [
-      "X",
-      "ca",
-      "os",
-      "X"
-    ],
-    "reason": "aryl ether generic N side",
-    "actual_values": [
-      [
-        0.9,
-        180.0,
-        2
-      ]
-    ],
-    "basis": "force-field analogy"
-  },
-  {
-    "section": "DIHE",
-    "target": [
-      "CB",
-      "CA",
-      "OS",
-      "CT"
-    ],
-    "source_file": "gaff2.dat",
-    "source_types": [
-      "ca",
-      "ca",
-      "os",
-      "c3"
-    ],
-    "reason": "aryl ether carbon side",
-    "actual_values": [
-      [
-        1.66,
-        180.0,
-        2
-      ]
-    ],
-    "basis": "force-field analogy"
-  },
-  {
     "section": "IMPROPER",
     "target": [
       "N2",
@@ -255,5 +205,96 @@
       2
     ],
     "basis": "force-field analogy"
+  },
+  {
+    "section": "DIHE",
+    "target": [
+      "NC",
+      "CA",
+      "OS",
+      "CT"
+    ],
+    "source_file": "O6MeG_B_180/scan_o6.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p)"
+    ],
+    "actual_values": [
+      [
+        0.0,
+        180.0,
+        2.0
+      ]
+    ],
+    "reason": "inherits O6MeG QM scan_o6 zeroed placeholder pending O6CMdG IEFPCM scan (avoids patch conflict)",
+    "basis": "QM scan analogy from O6MeG"
+  },
+  {
+    "section": "DIHE",
+    "target": [
+      "CB",
+      "CA",
+      "OS",
+      "CT"
+    ],
+    "source_file": "O6MeG_B_180/scan_o6.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p)"
+    ],
+    "actual_values": [
+      [
+        0.36958353784794895,
+        0.0,
+        1.0
+      ],
+      [
+        4.522660139665998,
+        180.0,
+        2.0
+      ],
+      [
+        0.40071496631124603,
+        0.0,
+        3.0
+      ]
+    ],
+    "reason": "inherits O6MeG QM scan_o6 3-harmonic Fourier fit pending O6CMdG HPC IEFPCM scan_o6 (job 07)",
+    "basis": "QM scan analogy from O6MeG"
+  },
+  {
+    "section": "DIHE",
+    "target": [
+      "CA",
+      "OS",
+      "CT",
+      "C"
+    ],
+    "source_file": "hpc_o6cmdg_cmcc_rerun_20261130/08b_O6CMdG_scan_cmcc_neg/scan_cmcc_neg.log + 08_O6CMdG_scan_cmcc_pcm/scan_cmcc_pcm.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31+G(d,p) IEFPCM Water"
+    ],
+    "actual_values": [
+      [
+        1.1882145681386749,
+        0.0,
+        1.0
+      ],
+      [
+        1.12597044979825,
+        0.0,
+        2.0
+      ],
+      [
+        1.0780161316131556,
+        180.0,
+        3.0
+      ],
+      [
+        0.6797973308408707,
+        0.0,
+        4.0
+      ]
+    ],
+    "reason": "4-harmonic symmetric Fourier fit for O6CMdG C6-O6-CM-CC (RMSE 1.701 -> 0.397 kcal/mol; eliminates spurious +4.6 kcal/mol +/-120 deg barrier)",
+    "basis": "QM relaxed scan fit (B3LYP-D3BJ/6-31+G(d,p) IEFPCM Water)"
   }
 ]

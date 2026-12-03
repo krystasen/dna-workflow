@@ -159,52 +159,6 @@
     "basis": "force-field analogy; not newly QM fitted"
   },
   {
-    "section": "DIHE",
-    "target_types": [
-      "NC",
-      "CA",
-      "OS",
-      "CT"
-    ],
-    "source_file": "gaff2.dat",
-    "source_types": [
-      "X",
-      "ca",
-      "os",
-      "X"
-    ],
-    "values": {
-      "phi_k_kcal_mol": 0.9,
-      "phase_deg": 180.0,
-      "periodicity": 2
-    },
-    "reason": "aryl ether torsion generic N-side",
-    "basis": "force-field analogy; not newly QM fitted"
-  },
-  {
-    "section": "DIHE",
-    "target_types": [
-      "CB",
-      "CA",
-      "OS",
-      "CT"
-    ],
-    "source_file": "gaff2.dat",
-    "source_types": [
-      "ca",
-      "ca",
-      "os",
-      "c3"
-    ],
-    "values": {
-      "phi_k_kcal_mol": 1.66,
-      "phase_deg": 180.0,
-      "periodicity": 2
-    },
-    "reason": "aryl ether torsion carbon-side specific term",
-    "basis": "force-field analogy; not newly QM fitted"
-  },
-  {
     "section": "IMPROPER",
     "target_types": [
       "N2",
@@ -249,5 +203,62 @@
     },
     "reason": "C6 trigonal planarity, purine parent",
     "basis": "force-field analogy; not newly QM fitted"
+  },
+  {
+    "section": "DIHE",
+    "target_types": [
+      "NC",
+      "CA",
+      "OS",
+      "CT"
+    ],
+    "source_file": "O6MeG_B_180/scan_o6.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p)"
+    ],
+    "values": [
+      {
+        "V_kcal_mol": 0.0,
+        "phase_deg": 180.0,
+        "periodicity": 2
+      }
+    ],
+    "reason": "zeroed placeholder; combined planar C5-C6-O6-CM torsion assigned to CB-CA-OS-CT to avoid double-counting",
+    "basis": "QM relaxed scan fit (B3LYP-D3BJ/6-31G(d,p))"
+  },
+  {
+    "section": "DIHE",
+    "target_types": [
+      "CB",
+      "CA",
+      "OS",
+      "CT"
+    ],
+    "source_file": "O6MeG_B_180/scan_o6.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p)"
+    ],
+    "values": [
+      {
+        "periodicity": 1,
+        "V_kcal_mol": 0.36958353784794895,
+        "phase_deg": 0.0,
+        "raw_cos_coeff": 0.36958353784794895
+      },
+      {
+        "periodicity": 2,
+        "V_kcal_mol": 4.522660139665998,
+        "phase_deg": 180.0,
+        "raw_cos_coeff": -4.522660139665998
+      },
+      {
+        "periodicity": 3,
+        "V_kcal_mol": 0.40071496631124603,
+        "phase_deg": 0.0,
+        "raw_cos_coeff": 0.40071496631124603
+      }
+    ],
+    "reason": "3-harmonic Fourier fit against 25-point QM relaxed scan of C5-C6-O6-CM (RMSE improved from 1.532 to 0.222 kcal/mol)",
+    "basis": "QM relaxed scan fit (B3LYP-D3BJ/6-31G(d,p))"
   }
 ]

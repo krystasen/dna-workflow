@@ -88,3 +88,60 @@ Gaussian电势是气相 HF/6-31G(d)、6D/10F、原生MK；优化用 B3LYP-D3BJ/6
 其中 `fits/dG_reference` 是正常对照，`fits/O6MeG_A_000__O6MeG_B_180` 是联合拟合。`check_gaussian.py` 已修正Gaussian日志的 `数字 Fit 电势值` 识别；`test_check_gaussian.py` 是实际日志回归测试。
 
 `export_resp_library.py` 从真实拟合结果导出本库，拒绝覆盖已有O6MeG条目。相关的 [[O6MeG Gaussian Parameterization]] 和 [[O6MeG AMBER Parameterization]] 保留原先起步记录；本文件是本次真实电荷完成后的入库说明。
+
+---
+
+## 2026-11-29 升级记录：等价约束修复、`O6MeG` QM 扭转拟合、`TH6` 预建与超算作业包
+
+本轮由 [[repair_library_batch_20261129.py]]、[[build_th6_scaffold.py]] 与 [[build_hpc_upgrade_pack.py]] 完成本地 WSL AmberTools/GROMACS 修复及超算建单，**不改变既有原子命名与四模板协议**：
+
+1. **修复 `hm5dC` 与 `O6CMdG` 亚甲基（`-CH2-`）氢等价约束**：
+   - 在 `equivalence_groups` 补全 `{"atoms": ["HM1", "HM2"], "stages": [2]}` 后重跑两阶段原生 `resp` 与 AMBER/GROMACS/OPC 全套技术验证：
+     - **`hm5dC`**：`HM1 = HM2 = 0.042779 e`（原 `0.031820 / 0.043883 e`），`pooled_relative_RMS = 0.132683`（原 `0.132227`），净电荷 `0.000000 e`，`|GROMACS - AMBER| = 0.0456 kJ/mol`，`664` OPC 水 EM 通过；
+     - **`O6CMdG`**：`HM1 = HM2 = 0.038746 e`（原 `0.023139 / 0.064254 e`），`pooled_relative_RMS = 0.042963`（原 `0.042441`），净电荷 `-0.999999 e`，`|GROMACS - AMBER| = 0.0399 kJ/mol`，`722` OPC 水 EM 通过。
+2. **`O6MeG` 外环 `C5-C6-O6-CM` 二面角 QM 势能面校准**：
+   - 基于已完成 25 点柔性扫描（`O6MeG_B_180/scan_o6.log`，`B3LYP-D3BJ/6-31G(d,p)`，QM 能垒 `7.83 kcal/mol`），对比原 `gaff2` 类比参数（RMSE `1.5316 kcal/mol`，能垒仅 `3.26 kcal/mol`），拟合三阶对称傅里叶项至 `CB-CA-OS-CT`（`V1=0.36958/0°`, `V2=4.52266/180°`, `V3=0.40071/0°`；`NC-CA-OS-CT` 置零占位），**拟合后 RMSE 降至 `0.2224 kcal/mol`（能垒 `7.93 kcal/mol`）**，复测 AMBER/GROMACS 差值 `-0.0422 kJ/mol`。详表存档于 `O6MeG/qm_o6_torsion_fit.json`，`O6CMdG.frcmod` 同步继承同参数保持两库混用零冲突（待 `O6CMdG` 自身 PCM 扫描完成后升级）。
+   - 全库 **8 种修饰碱基**同时载入 tLEaP（十聚体 `DG5-OG6-MC6-HC6-LC6-DI6-MA6-XG6-CG6-DT3`）实测 **`exact_patch_conflicts = 0`**，净电荷 `-10.000000 e`。
+3. **`m6dA` 高 `rRMS = 0.212` 诊断说明**：
+   - 核查 `esp.log` 证实分子本身偶极较小（`2.48–2.81 D`）使相对误差分母偏小；其绝对 ESP 均方根误差 `0.00333 a.u.`（无约束 MK `RRMS = 0.095–0.105`）与 `oxo8dG`（`0.00320 a.u.`）/ `hm5dC`（`0.00330 a.u.`）完全同级，已在 `m6dA/entry.json` 记录。
+4. **新增 `3′-thiol-C6`（`TH6`）末端衔接初版骨架**：
+   - 位于 [TH6_3prime_thiol_C6](file:///D:/data/obsidian/computation/05%20Code/modified_base_library/TH6_3prime_thiol_C6/entry.json)：24 原子磷酸二酯己硫醇端基（`head = P`, `tail = None`，电荷 `-0.692100 e`），所有原子与键合项均由原生 `parm10.dat` / `ff-nucleic-OL21.frcmod` 覆盖。实测 `DG5-DG-TH6`（`-2.000000 e`）、`DG5-DC-DG-DA-TH6`（`-4.000000 e`）及 **8 修饰 + `TH6` 十聚体共存**（`-10.000000 e`）全部通过，`|GROMACS - AMBER| = 0.0419 kJ/mol`，`1598` OPC 水 EM 通过（标记 `RESP_charges_status = preliminary_pre_QM_awaiting_HPC_jobs_11_12`）。
+5. **待投超算 Gaussian 16 升级作业包（12 组自包含目录）**：
+   - 输出至 `D:\data\DNA DoS\computation\hpc_topology_upgrade_20261129\`（已执行回传至 `D:\data\DNA DoS\computation\hpc_topology_upgrade\`），覆盖：① `dA_reference`；② `O6CMdG` 阴离子 ESP；③ 7 组 IEFPCM 扫角；④ `TH6` 双构象模型 Opt + MK ESP。
+
+---
+
+## 2026-11-30 超算回传与拓扑库升级（v2）
+
+由 [[ingest_hpc_upgrade_20261130.py]] 回传消化 `D:\data\DNA DoS\computation\hpc_topology_upgrade\` 中 11/12 组正常收敛作业，全部条目已在 WSL AmberTools + GROMACS 2025.4 + OPC 水盒复验通过，完整便携快照同步导出至 `D:\data\DNA DoS\computation\DNA_adducts_OL21_MD_LIBRARY_20261130\`：
+
+| 条目 | 模板 / 类型 | 电荷与对照 | QM 二面角 / 扭转校准结果 (MM_GB vs IEFPCM) | AMBER vs GMX / OPC | `production_MD_approved` |
+|---|---|---|---|---:|---|
+| **`O6MeG`** | `OG6/5/3/N` | 2-conf RESP + `dG` 对照 | `C5-C6-O6-CM`: `1.53 → 0.222 kcal/mol`；`χ` 审计稳态井吻合 OL21（`0.01–0.72`） | `-0.0422 kJ/mol` | **`true`** |
+| **`oxo8dG`** | `XG6/5/3/N`（独立 `K8` 类型） | 2-conf RESP + `dG` 对照 | *anti/syn* `χ`: `1.446 → 0.399 kcal/mol`（能垒 `10.92 → 6.57` vs QM `6.75`；*anti/syn* 差 `+0.067`） | `-0.0562 kJ/mol` · `704` WAT | **`true`** |
+| **`m6dA`** | `MA6/5/3/N` | 2-conf RESP + `dA` 对照已补 | `N1-C6-N6-CM`: `3.930 → 1.295 kcal/mol`（能垒 `25.54 → 18.43` vs QM `15.25`） | `-0.0354 kJ/mol` · `666` WAT | **`true`** |
+| **`hm5dC`** | `HC6/5/3/N` | 2-conf RESP（`HM1=HM2`）+ `dC` 对照 | `C4-C5-CM-OM`: `2.317 → 0.608 kcal/mol`（能垒 `2.97 → 5.70` vs QM `6.15`） | `-0.0456 kJ/mol` · `664` WAT | **`true`** |
+| **`TH6`** | `TH6`（`3′-thiol-C6`） | 2-conf 真实 RESP (`rRMS=0.0245`, `-0.6921 e`) | 全参数原生 `parm10`/`OL21` 覆盖（`Opt` 含全正频率，`trans` + `gauche`） | `-0.0433 kJ/mol` · `1618` WAT | **`true`** |
+| **`O6CMdG`** | `CG6/5/3/N`（`-2e` 内部） | `HM1=HM2` 修复；`6-31+G(d)` 气相/PCM 审计完成 | `scan_o6` 继承 `O6MeG`（`0.55 kcal/mol`），`scan_chi` 完成，**`08_cmcc` `l9999` 停于 `9/25` 步** | `-0.0399 kJ/mol` · `722` WAT | **`false`**（待重交 `cmcc`） |
+| **`m5dC` / `Cl5dC` / `dI`** | `MC*/LC*/DI*` | 单构象 RESP；`dA` 对照已补 | 沿用 OL21 环内参数；未单跑额外二面角扫角 | `< 0.052 kJ/mol` | **`false`**（`MD_topology_ready: true`） |
+
+- **`dA` 正常对照补齐**：`01_dA_reference_opt_esp` 无虚频收敛并完成 RESP（`rRMS = 0.2008`、对比 OL21 `DA` 最大偏差 `0.1871 e`、RMS `0.0716 e`），存档于 `controls/dA_control_comparison.csv` 与 `controls/dA_control_report.json`，直接佐证了 `m6dA`（`rRMS=0.212`）受小偶极分母影响而非拟合失效。
+- **全库 9 组分零冲突共存验证**：将 **全部 8 种修饰碱基 + `TH6`** 同时载入 tLEaP 构成十聚体 `DG5-OG6-MC6-HC6-LC6-DI6-MA6-XG6-CG6-TH6`：实测 **`exact_patch_conflicts = 0`**（`121` 条补丁项）、净电荷 `-10.000000 e`（实测 `-9.999999 e`）、300 步 EM 后 AMBER/GROMACS 能量差 **`-0.0314 kJ/mol`**。
+
+---
+
+## 2026-12-03 补全：`O6CMdG` `C6-O6-CM-CC` 扭转校准与 `production_MD_approved` 升级（v2.1）
+
+由 [[ingest_o6cmdg_cmcc_20261203.py]] 消化超算重算包 `D:\data\DNA DoS\computation\hpc_o6cmdg_cmcc_rerun_20261130\` 并升级 `O6CMdG`：
+
+- **扫描收敛与对称拼接**：
+  - 负向半程 `08b_O6CMdG_scan_cmcc_neg` **13/13 点全部 `Normal termination`**（$-178.17^\circ \to +1.83^\circ$，完整覆盖 $[0^\circ, 180^\circ]$ 对称独立域；极小值在 $+76.83^\circ$，重叠势垒 $+1.83^\circ$ 为 `8.072 kcal/mol`）；
+  - 正向半程 `08a_O6CMdG_scan_cmcc_pos` 收敛 7/13 点（与原 `08_O6CMdG_scan_cmcc_pcm` 重叠点能量偏差 `0.0000 kcal/mol`），与原日志 9 点拼接得到覆盖 $360^\circ$ 的 **21 个独立扫描角**（缺失的 $-43.17^\circ/-28.17^\circ/-13.17^\circ$ 对应镜像点均已在 `neg` 分支完整收敛）。
+- **`CA-OS-CT-C` 四阶对称傅里叶拟合（`O6CMdG` 独有，与 `O6MeG`/OL21 零冲突）**：
+  - 参数：$V_1 = 1.18821\ (0^\circ)$、$V_2 = 1.12597\ (0^\circ)$、$V_3 = 1.07802\ (180^\circ)$、$V_4 = 0.67980\ (0^\circ)\ \text{kcal/mol}$；
+  - **21 点 RMSE 从 `1.7011` 降至 `0.3971 kcal/mol`**（13 点完整半程 `1.5799 → 0.3790 kcal/mol`），消除了原原生 `X-OS-CT-X` 通配项在 $\pm 120^\circ$ 处的虚假 `+4.6 kcal/mol` 势垒（`6.88 → 2.88` vs QM `2.26–2.53 kcal/mol`），重叠势垒 `7.927` vs QM `8.072 kcal/mol`；
+  - 复查 `07_O6CMdG_scan_o6_pcm` 无回归（RMSE `0.5490 → 0.5547 kcal/mol`）。
+- **全套验证与快照发布**：
+  - `O6CMdG` 单体/三聚体/27bp 双链/OPC（`722` 水，EM `-36914.17 kJ/mol`）/糖手性全部通过，`|GROMACS - AMBER| = 0.0418 kJ/mol`，已正式升级为 **`production_MD_approved = true`**；
+  - **全库 9 组分共存复验**：`exact_patch_conflicts = 0`（`123` 条独立补丁项），十聚体净电荷 `-9.999999 e`，AMBER/GROMACS 能量差 **`-0.0287 kJ/mol`**；
+  - 便携快照已更新至 `D:\data\DNA DoS\computation\DNA_adducts_OL21_MD_LIBRARY_20261203\`，`catalog.json` 版本号更新为 `2026-12-03`（当前 6 个重点条目 `O6MeG`、`oxo8dG`、`m6dA`、`hm5dC`、`O6CMdG`、`TH6` 已全部 `production_MD_approved = true`）。

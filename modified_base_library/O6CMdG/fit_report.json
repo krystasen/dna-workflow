@@ -6,21 +6,21 @@
     "O6CMdG_B_180"
   ],
   "atoms_per_conformer": 37,
-  "total_charge_e": -1.0000009999999997,
+  "total_charge_e": -0.9999989999999996,
   "all_charge_constraints_passed": true,
   "per_conformer_quality": [
     {
       "model": "O6CMdG_A_000",
-      "RMS_atomic_units": 0.004366076991354267,
-      "relative_RMS": 0.042137961775567404
+      "RMS_atomic_units": 0.00442713418370744,
+      "relative_RMS": 0.042727238062402514
     },
     {
       "model": "O6CMdG_B_180",
-      "RMS_atomic_units": 0.004708039892604961,
-      "relative_RMS": 0.042734592153667525
+      "RMS_atomic_units": 0.004758387945613516,
+      "relative_RMS": 0.043191598372844094
     }
   ],
-  "pooled_relative_RMS": 0.04244161786836627,
-  "pooled_RMS_atomic_units": 0.004532254905495956,
+  "pooled_relative_RMS": 0.04296338649128257,
+  "pooled_RMS_atomic_units": 0.004587973526027358,
   "MD_topology_ready": false
 }

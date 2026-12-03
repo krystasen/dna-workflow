@@ -285,5 +285,37 @@
       2
     ],
     "basis": "force-field analogy"
+  },
+  {
+    "section": "ATOM/DIHE",
+    "target": [
+      "OS",
+      "CT",
+      "N*",
+      "K8"
+    ],
+    "source_file": "05_oxo8dG_scan_chi_pcm/scan_chi_pcm.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p) IEFPCM Water"
+    ],
+    "actual_values": [
+      {
+        "periodicity": 1,
+        "V_kcal_mol": 0.9826923034561442,
+        "phase_deg": 43.93687028824325
+      },
+      {
+        "periodicity": 2,
+        "V_kcal_mol": 1.1815077534978928,
+        "phase_deg": 55.445822834230206
+      },
+      {
+        "periodicity": 3,
+        "V_kcal_mol": 0.5062892105250224,
+        "phase_deg": 11.121789679336123
+      }
+    ],
+    "reason": "isolated K8 clone of CK + 3-harmonic Fourier fit of anti/syn chi barrier (RMSE 1.45 -> 0.40 kcal/mol)",
+    "basis": "QM relaxed scan fit (B3LYP-D3BJ/6-31G(d,p) IEFPCM)"
   }
 ]

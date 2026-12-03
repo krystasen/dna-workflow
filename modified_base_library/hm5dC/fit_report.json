@@ -11,16 +11,16 @@
   "per_conformer_quality": [
     {
       "model": "hm5dC_A_060",
-      "RMS_atomic_units": 0.00330848086310944,
-      "relative_RMS": 0.13417229578681236
+      "RMS_atomic_units": 0.0032754047536072838,
+      "relative_RMS": 0.1328309256138474
     },
     {
       "model": "hm5dC_B_180",
-      "RMS_atomic_units": 0.0032942392460995067,
-      "relative_RMS": 0.13034554258600262
+      "RMS_atomic_units": 0.003349736938032692,
+      "relative_RMS": 0.13254145983028506
     }
   ],
-  "pooled_relative_RMS": 0.13222783975807054,
-  "pooled_RMS_atomic_units": 0.003301375872182618,
+  "pooled_relative_RMS": 0.1326828740447189,
+  "pooled_RMS_atomic_units": 0.0033127368625588145,
   "MD_topology_ready": false
 }

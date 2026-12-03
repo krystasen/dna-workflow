@@ -5,10 +5,10 @@
   "gromacs_export": true,
   "energy_comparison": true,
   "cross_residue_bonds": 2,
-  "polymer_charge_e": -3.0000009902152858,
-  "initial_AMBER_kcal_mol": -23.389433299249987,
-  "EM_AMBER_kcal_mol": -201.07893435297808,
-  "GROMACS_minus_AMBER_kJ_mol": -0.04073932466292263,
+  "polymer_charge_e": -2.999998990357968,
+  "initial_AMBER_kcal_mol": -15.192843356310163,
+  "EM_AMBER_kcal_mol": -193.43838782057927,
+  "GROMACS_minus_AMBER_kJ_mol": -0.04178501945659718,
   "physical_validation": false,
   "evidence_files": [
     "polymer/build.log",
@@ -22,5 +22,5 @@
   ],
   "opc_compatibility": true,
   "opc_waters": 722,
-  "opc_EM_potential_kJ_mol": -36733.52
+  "opc_EM_potential_kJ_mol": -36914.168
 }

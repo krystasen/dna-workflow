@@ -1,0 +1,191 @@
+{
+  "scan_logs": {
+    "neg_complete_13pts": "/mnt/d/data/DNA DoS/computation/hpc_o6cmdg_cmcc_rerun_20261130/08b_O6CMdG_scan_cmcc_neg/scan_cmcc_neg.log",
+    "orig_9pts": "/mnt/d/data/DNA DoS/computation/hpc_topology_upgrade/08_O6CMdG_scan_cmcc_pcm/scan_cmcc_pcm.log",
+    "pos_crosscheck_7pts": "/mnt/d/data/DNA DoS/computation/hpc_o6cmdg_cmcc_rerun_20261130/08a_O6CMdG_scan_cmcc_pos/scan_cmcc_pos.log",
+    "max_pos_vs_orig_diff_kcal_mol": 2.5100398874230605e-05
+  },
+  "torsion_atoms": "C6-O6-CM-CC",
+  "target_quartet": "CA-OS-CT-C",
+  "symmetry_note": "neg branch covers full [0, 180] deg domain (+1.83 to -178.17 deg, 13/13 Normal termination); combined with 8 unique negative-angle points from orig gives 21 unique angles across 360 deg",
+  "old_rmse_21pts_kcal_mol": 1.7010880900395124,
+  "fitted_rmse_21pts_kcal_mol": 0.39708972743046994,
+  "old_rmse_13neg_kcal_mol": 1.57994611922223,
+  "fitted_rmse_13neg_kcal_mol": 0.3790412902978218,
+  "old_barrier_kcal_mol": 7.402457037764293,
+  "qm_barrier_kcal_mol": 8.07183634256944,
+  "fitted_barrier_kcal_mol": 7.9266041576103135,
+  "o6_scan_recheck_rmse_old_kcal_mol": 0.5489617262968886,
+  "o6_scan_recheck_rmse_new_kcal_mol": 0.5547030238003702,
+  "terms_CA_OS_CT_C": [
+    {
+      "periodicity": 1,
+      "V_kcal_mol": 1.1882145681386749,
+      "phase_deg": 0.0
+    },
+    {
+      "periodicity": 2,
+      "V_kcal_mol": 1.12597044979825,
+      "phase_deg": 0.0
+    },
+    {
+      "periodicity": 3,
+      "V_kcal_mol": 1.0780161316131556,
+      "phase_deg": 180.0
+    },
+    {
+      "periodicity": 4,
+      "V_kcal_mol": 0.6797973308408707,
+      "phase_deg": 0.0
+    }
+  ],
+  "points": [
+    {
+      "phi_deg": -178.17363095796617,
+      "E_QM_rel": 1.7157991549465805,
+      "E_MM_old_rel": 1.2351803524183254,
+      "E_MM_new_rel": 2.293467996101299,
+      "err_new_kcal_mol": 0.5776688411547184
+    },
+    {
+      "phi_deg": -163.17362956835524,
+      "E_QM_rel": 1.940328319906257,
+      "E_MM_old_rel": 1.8787027908996095,
+      "E_MM_new_rel": 1.864113048961542,
+      "err_new_kcal_mol": -0.07621527094471503
+    },
+    {
+      "phi_deg": -148.1736766717483,
+      "E_QM_rel": 2.3366319282213226,
+      "E_MM_old_rel": 3.794926445029404,
+      "E_MM_new_rel": 1.7268040247716954,
+      "err_new_kcal_mol": -0.6098279034496272
+    },
+    {
+      "phi_deg": -133.1736382376341,
+      "E_QM_rel": 2.4974688814254478,
+      "E_MM_old_rel": 6.641263726072452,
+      "E_MM_new_rel": 2.948237250572504,
+      "err_new_kcal_mol": 0.4507683691470561
+    },
+    {
+      "phi_deg": -118.17354995453194,
+      "E_QM_rel": 2.133174531511031,
+      "E_MM_old_rel": 6.8304757788595225,
+      "E_MM_new_rel": 2.9218037389916276,
+      "err_new_kcal_mol": 0.7886292074805965
+    },
+    {
+      "phi_deg": -103.17349609523244,
+      "E_QM_rel": 1.2613756190985441,
+      "E_MM_old_rel": 3.7216678577106848,
+      "E_MM_new_rel": 0.9171897162357538,
+      "err_new_kcal_mol": -0.34418590286279027
+    },
+    {
+      "phi_deg": -88.1735603948419,
+      "E_QM_rel": 0.41299536044243723,
+      "E_MM_old_rel": 1.75671775120162,
+      "E_MM_new_rel": 0.4779798565662645,
+      "err_new_kcal_mol": 0.06498449612382728
+    },
+    {
+      "phi_deg": -73.1735585198525,
+      "E_QM_rel": 5.6475866585969925e-05,
+      "E_MM_old_rel": 0.5063460521853926,
+      "E_MM_new_rel": 0.2958423972081903,
+      "err_new_kcal_mol": 0.2957859213416043
+    },
+    {
+      "phi_deg": -58.173713828279666,
+      "E_QM_rel": 0.44747700600419194,
+      "E_MM_old_rel": 0.3184927578116685,
+      "E_MM_new_rel": 0.4813008573478612,
+      "err_new_kcal_mol": 0.033823851343669276
+    },
+    {
+      "phi_deg": 1.8264952591188965,
+      "E_QM_rel": 8.07183634256944,
+      "E_MM_old_rel": 7.402457037764293,
+      "E_MM_new_rel": 7.9266041576103135,
+      "err_new_kcal_mol": -0.14523218495912715
+    },
+    {
+      "phi_deg": 16.826385189055262,
+      "E_QM_rel": 5.994052072521299,
+      "E_MM_old_rel": 5.777369289966742,
+      "E_MM_new_rel": 6.177564057909109,
+      "err_new_kcal_mol": 0.18351198538780977
+    },
+    {
+      "phi_deg": 31.82649933064332,
+      "E_QM_rel": 3.5606770085869357,
+      "E_MM_old_rel": 3.296977172488141,
+      "E_MM_new_rel": 3.527041022923413,
+      "err_new_kcal_mol": -0.03363598566352266
+    },
+    {
+      "phi_deg": 46.826550751782115,
+      "E_QM_rel": 1.419928437913768,
+      "E_MM_old_rel": 1.1765609856624906,
+      "E_MM_new_rel": 1.3640623420393467,
+      "err_new_kcal_mol": -0.05586609587442126
+    },
+    {
+      "phi_deg": 61.826427738889954,
+      "E_QM_rel": 0.1699672160902992,
+      "E_MM_old_rel": 0.0,
+      "E_MM_new_rel": 0.12269229392580883,
+      "err_new_kcal_mol": -0.04727492216449036
+    },
+    {
+      "phi_deg": 76.82634188964296,
+      "E_QM_rel": 0.0,
+      "E_MM_old_rel": 0.4030049416128918,
+      "E_MM_new_rel": 0.0,
+      "err_new_kcal_mol": 0.0
+    },
+    {
+      "phi_deg": 91.82626851997938,
+      "E_QM_rel": 0.5737005366245285,
+      "E_MM_old_rel": 1.906203221308715,
+      "E_MM_new_rel": 0.27266238900472217,
+      "err_new_kcal_mol": -0.3010381476198063
+    },
+    {
+      "phi_deg": 106.82629345842285,
+      "E_QM_rel": 1.501479569124058,
+      "E_MM_old_rel": 4.117729978820279,
+      "E_MM_new_rel": 0.964767659276248,
+      "err_new_kcal_mol": -0.5367119098478099
+    },
+    {
+      "phi_deg": 121.82634451112199,
+      "E_QM_rel": 2.2611111629521474,
+      "E_MM_old_rel": 6.877337266283945,
+      "E_MM_new_rel": 2.87759558684607,
+      "err_new_kcal_mol": 0.6164844238939224
+    },
+    {
+      "phi_deg": 136.82642149091586,
+      "E_QM_rel": 2.5263656927272677,
+      "E_MM_old_rel": 5.610769898777761,
+      "E_MM_new_rel": 2.204992711845904,
+      "err_new_kcal_mol": -0.3213729808813639
+    },
+    {
+      "phi_deg": 151.82635014513284,
+      "E_QM_rel": 2.2324841808294877,
+      "E_MM_old_rel": 3.014947777620506,
+      "E_MM_new_rel": 1.4619868630640553,
+      "err_new_kcal_mol": -0.7704973177654324
+    },
+    {
+      "phi_deg": 166.82637228831842,
+      "E_QM_rel": 1.8686730130575597,
+      "E_MM_old_rel": 1.69973055203846,
+      "E_MM_new_rel": 2.08432793957914,
+      "err_new_kcal_mol": 0.21565492652158014
+    }
+  ]
+}

@@ -72,7 +72,7 @@
     "ccd": "DI",
     "URL": "https://www.rcsb.org/ligand/DI"
   },
-  "control_reference_status": "dA QM control pending; parent OL21 charge constraints checked",
+  "control_reference_status": "dA RESP control verified (2026-11-30)",
   "protocol": {
     "opt": "gas-phase B3LYP-D3BJ/6-31G(d,p), 6D/10F",
     "ESP": "gas-phase HF/6-31G(d), 6D/10F Gaussian MK",

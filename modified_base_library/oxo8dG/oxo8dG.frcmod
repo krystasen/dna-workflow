@@ -1,27 +1,60 @@
-Modified DNA local source-traceable parameter patch
+oxo8dG OL21 + Manchester 8OG + isolated K8 C8 type (QM_chi_fit_HPC05)
 MASS
-
+K8 12.0100   0.360         cloned from CK for isolated oxo8dG chi calibration
 
 BOND
-CB-NA              414.000000 1.391000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-CK-NA              529.000000 1.304000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-CK-O               570.000000 1.229000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
+CB-NA               414.00000    1.39100  reference_8OG
+NA-CB               414.00000    1.39100  reference_8OG
+H5-K8               367.00000    1.08000  cloned from CK/reference_8OG
+K8-N*               440.00000    1.37100  cloned from CK/reference_8OG
+K8-NA               529.00000    1.30400  cloned from CK/reference_8OG
+K8-NB               529.00000    1.30400  cloned from CK/reference_8OG
+K8-O                570.00000    1.22900  cloned from CK/reference_8OG
 
 ANGLE
-C-CB-NA            70.000000 130.000000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-CB-CB-NA           70.000000 111.300000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-CB-NA-CK           70.000000 103.800000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-CB-NA-H            30.000000 120.000000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-CK-NA-H            30.000000 120.000000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-N*-CK-NA           70.000000 115.400000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-N*-CK-O            80.000000 120.900000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-NA-CK-O            80.000000 120.600000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
+C-CB-NA              70.00000  130.00000  reference_8OG
+CB-CB-NA             70.00000  111.30000  reference_8OG
+CB-NA-H              30.00000  120.00000  reference_8OG
+H-NA-CB              30.00000  120.00000  reference_8OG
+NA-CB-C              70.00000  130.00000  reference_8OG
+NA-CB-CB             70.00000  111.30000  reference_8OG
+CB-N*-K8             70.00000  105.40005  cloned from CK/parm10/OL21/8OG
+CB-NA-K8             70.00000  103.80004  cloned from CK/parm10/OL21/8OG
+CB-NB-K8             70.00000  103.80004  cloned from CK/parm10/OL21/8OG
+CT-N*-K8             70.00000  128.80006  cloned from CK/parm10/OL21/8OG
+H-NA-K8              30.00000  120.00005  cloned from CK/parm10/OL21/8OG
+H5-K8-N*             50.00000  123.05005  cloned from CK/parm10/OL21/8OG
+H5-K8-NB             50.00000  123.05005  cloned from CK/parm10/OL21/8OG
+N*-K8-NA             70.00000  115.40005  cloned from CK/parm10/OL21/8OG
+N*-K8-NB             70.00000  113.90005  cloned from CK/parm10/OL21/8OG
+N*-K8-O              80.00000  120.90005  cloned from CK/parm10/OL21/8OG
+NA-K8-O              80.00000  120.60005  cloned from CK/parm10/OL21/8OG
 
 DIHE
-X-CB-NA-X          1 1.500000 180.000000 2.000000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
-X-CK-NA-X          1 1.400000 180.000000 2.000000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
+X-CB-NA-X          1    1.50000  180.00000    2.00000  reference_8OG
+X-NA-CB-X          1    1.50000  180.00000    2.00000  reference_8OG
+C-CB-NA-K8         1    1.50000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+CB-CB-N*-K8        1    1.65000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+CB-CB-NA-K8        1    1.50000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+CB-N*-K8-NA        1    1.70000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+CB-N*-K8-O         1    1.70000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+CB-NA-K8-N*        1    1.40000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+CB-NA-K8-O         1    1.40000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+CT-CT-N*-K8        1    0.00000    0.00000    2.00000  cloned from CK/parm10/OL21/8OG
+CT-N*-K8-NA        1    1.70000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+CT-N*-K8-O         1    1.70000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+H-NA-K8-N*         1    1.40000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+H-NA-K8-O          1    1.40000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+H2-CT-N*-K8        1    0.00000    0.00000    2.00000  cloned from CK/parm10/OL21/8OG
+K8-N*-CB-NC        1    1.65000  180.00008    2.00000  cloned from CK/parm10/OL21/8OG
+OS-CT-N*-K8        1    0.98269   43.93687   -1.00000  QM_chi_fit_HPC05 n=1
+OS-CT-N*-K8        1    1.18151   55.44582   -2.00000  QM_chi_fit_HPC05 n=2
+OS-CT-N*-K8        1    0.50629   11.12179    3.00000  QM_chi_fit_HPC05 n=3
 
 IMPROPER
-NA-N*-CK-O         10.500000 180.000000 2.000000  /mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/completion/reference_8OG.frcmod:published Manchester/Bryce 8OG local term; OL21 scaffold and new RESP retained
+N*-NA-K8-O           10.50000  180.00008    2.00000  cloned from reference_8OG/parm10
+NA-N*-K8-O           10.50000  180.00008    2.00000  cloned from reference_8OG/parm10
 
 NONBON
+K8            1.9080   0.08600             cloned from CK (parm10.dat)
+

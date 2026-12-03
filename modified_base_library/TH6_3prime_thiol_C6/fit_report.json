@@ -1,0 +1,26 @@
+{
+  "status": "RESP_complete",
+  "group": "thiol",
+  "conformers": [
+    "trans",
+    "gauche"
+  ],
+  "atoms_per_conformer": 29,
+  "total_charge_e": -0.9999989999999999,
+  "all_charge_constraints_passed": true,
+  "per_conformer_quality": [
+    {
+      "model": "trans",
+      "RMS_atomic_units": 0.0027175362198499837,
+      "relative_RMS": 0.025059321545669904
+    },
+    {
+      "model": "gauche",
+      "RMS_atomic_units": 0.0026516666473310533,
+      "relative_RMS": 0.02399862124306069
+    }
+  ],
+  "pooled_relative_RMS": 0.024532986298564964,
+  "pooled_RMS_atomic_units": 0.0026853129014721066,
+  "MD_topology_ready": false
+}

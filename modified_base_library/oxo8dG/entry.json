@@ -2,7 +2,7 @@
   "id": "oxo8dG",
   "status": "MD_topology_ready",
   "parent_force_field": "DNA.OL21",
-  "parameter_basis": "real shared RESP; inherited OL21 plus published 8OG local terms",
+  "parameter_basis": "real shared RESP; OL21 backbone + published 8OG local terms + QM-calibrated K8 chi torsion (HPC 05)",
   "templates": [
     {
       "name": "XG6",
@@ -65,7 +65,7 @@
     "pooled_RMS_atomic_units": 0.003201535910176742,
     "MD_topology_ready": false
   },
-  "pending": "long-time physical validation not established",
+  "pending": "none for single-residue OL21 topology; runtime DNA duplex free-energy validation left to MD stage",
   "name": "8-氧代鸟嘌呤",
   "parent_base": "G",
   "chemical_state": {
@@ -77,7 +77,7 @@
     "ccd": "8OG",
     "URL": "https://www.rcsb.org/ligand/8OG"
   },
-  "production_MD_approved": false,
+  "production_MD_approved": true,
   "geometry_file": "nucleoside.xyz",
   "alignment_atoms": [
     "N9",
@@ -97,9 +97,9 @@
     "energy_comparison": true,
     "cross_residue_bonds": 2,
     "polymer_charge_e": -2.0000009887226087,
-    "initial_AMBER_kcal_mol": -92.70546959878774,
-    "EM_AMBER_kcal_mol": -302.2695505506322,
-    "GROMACS_minus_AMBER_kJ_mol": -0.054202341039626845,
+    "initial_AMBER_kcal_mol": -92.93813954737934,
+    "EM_AMBER_kcal_mol": -302.797275389007,
+    "GROMACS_minus_AMBER_kJ_mol": -0.0562014985659971,
     "physical_validation": false,
     "evidence_files": [
       "polymer/build.log",
@@ -113,7 +113,7 @@
     ],
     "opc_compatibility": true,
     "opc_waters": 704,
-    "opc_EM_potential_kJ_mol": -35631.312
+    "opc_EM_potential_kJ_mol": -35640.488
   },
   "chemistry_validation": {
     "id": "oxo8dG",
@@ -286,5 +286,11 @@
     "URL": "https://personalpages.manchester.ac.uk/staff/Richard.Bryce/amber/index.html",
     "file": "8OG.frcmod",
     "note": "whitespace normalized for ParmEd; numeric values unchanged; published charges not reused"
+  },
+  "qm_dihedral_calibrated": true,
+  "chi_torsion_fit": {
+    "old_rmse_kcal_mol": 1.4463045161313235,
+    "fitted_rmse_kcal_mol": 0.3991573859753796,
+    "anti_syn_err_kcal_mol": 0.06665256953129983
   }
 }

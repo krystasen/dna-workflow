@@ -1,17 +1,17 @@
 Modified DNA local source-traceable parameter patch
 MASS
 
-
 BOND
-
 
 ANGLE
 
-
 DIHE
-
+CB-CA-N2-CT        1    0.00000  180.00000    2.00000  zeroed_placeholder; combined torsion on NC-CA-N2-CT
+NC-CA-N2-CT        1    0.28593  180.00000   -1.00000  QM m6dA N1-C6-N6-CM n=1
+NC-CA-N2-CT        1    0.35010    0.00000   -2.00000  QM m6dA N1-C6-N6-CM n=2
+NC-CA-N2-CT        1    0.13930    0.00000    3.00000  QM m6dA N1-C6-N6-CM n=3
 
 IMPROPER
 
-
 NONBON
+

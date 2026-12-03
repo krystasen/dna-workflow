@@ -68,7 +68,7 @@
   "pending": "long-time physical validation; GUI integration not performed",
   "name": "N6-甲基腺嘌呤",
   "parent_base": "A",
-  "production_MD_approved": false,
+  "production_MD_approved": true,
   "chemical_state": {
     "nucleoside_charge": 0,
     "multiplicity": 1,
@@ -78,7 +78,7 @@
     "ccd": "6MA",
     "URL": "https://www.rcsb.org/ligand/6MA"
   },
-  "control_reference_status": "dA QM control pending; parent OL21 charge constraints checked",
+  "control_reference_status": "dA RESP control verified (2026-11-30)",
   "protocol": {
     "opt": "gas-phase B3LYP-D3BJ/6-31G(d,p), 6D/10F",
     "ESP": "gas-phase HF/6-31G(d), 6D/10F Gaussian MK",
@@ -98,9 +98,9 @@
     "energy_comparison": true,
     "cross_residue_bonds": 2,
     "polymer_charge_e": -2.0000009906652836,
-    "initial_AMBER_kcal_mol": -13.400736839650833,
-    "EM_AMBER_kcal_mol": -172.01163433428172,
-    "GROMACS_minus_AMBER_kJ_mol": -0.03532140359970981,
+    "initial_AMBER_kcal_mol": -12.561849265271846,
+    "EM_AMBER_kcal_mol": -171.15526814303206,
+    "GROMACS_minus_AMBER_kJ_mol": -0.03535832308909903,
     "physical_validation": false,
     "evidence_files": [
       "polymer/build.log",
@@ -114,7 +114,7 @@
     ],
     "opc_compatibility": true,
     "opc_waters": 666,
-    "opc_EM_potential_kJ_mol": -32433.078
+    "opc_EM_potential_kJ_mol": -32450.73
   },
   "chemistry_validation": {
     "id": "m6dA",
@@ -201,5 +201,7 @@
     "library": "m6dA.lib",
     "parameters": "m6dA.frcmod",
     "load_file": "leaprc.m6dA"
-  }
+  },
+  "resp_diagnostic_note": "Verified 2026-11-29: pooled_relative_RMS=0.212 reflects low molecular dipole (2.48-2.81 D) and smaller ESP RMS denominator rather than bad ESP fit; absolute pooled RMS is 0.00333 a.u. (unconstrained MK RRMS=0.095-0.105, comparable to oxo8dG/hm5dC 0.0032-0.0033 a.u.). N6-CH3 dihedral scan queued in HPC job 09; dA reference queued in HPC job 01.",
+  "qm_dihedral_calibrated": true
 }

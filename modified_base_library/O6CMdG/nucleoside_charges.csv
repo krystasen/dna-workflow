@@ -18,9 +18,9 @@ O4',O,fixed_OL21_G_sugar_OH,-0.3691
 C1',C,fixed_OL21_G_sugar_OH,0.0358
 C3',C,fixed_OL21_G_sugar_OH,0.0713
 O3',O,fixed_OL21_G_sugar_OH,-0.6549
-CM,C,fit_modified_base,0.058405
-H21,H,fit_modified_base,0.334783
-H22,H,fit_modified_base,0.334783
+CM,C,fit_modified_base,0.075781
+H21,H,fit_modified_base,0.333432
+H22,H,fit_modified_base,0.333432
 H8,H,fit_modified_base,0.048188
 H2',H,fixed_OL21_G_sugar_OH,0.0718
 H2'',H,fixed_OL21_G_sugar_OH,0.0718
@@ -30,9 +30,9 @@ H4',H,fixed_OL21_G_sugar_OH,0.1176
 H1',H,fixed_OL21_G_sugar_OH,0.1746
 H3',H,fixed_OL21_G_sugar_OH,0.0985
 HO3',H,fixed_OL21_G_sugar_OH,0.4396
-HM1,H,fit_modified_base,0.023139
-HM2,H,fit_modified_base,0.064254
+HM1,H,fit_modified_base,0.038746
+HM2,H,fit_modified_base,0.038746
 HO5',H,fixed_OL21_G_sugar_OH,0.4422
-CC,C,fit_modified_base,0.85694
-OC1,O,fit_modified_base,-0.79536
-OC2,O,fit_modified_base,-0.79536
+CC,C,fit_modified_base,0.848797
+OC1,O,fit_modified_base,-0.793674
+OC2,O,fit_modified_base,-0.793674

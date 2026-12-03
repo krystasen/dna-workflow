@@ -1,0 +1,98 @@
+{
+  "current_library_gas_631Gd": {
+    "N9": -0.34687,
+    "C8": 0.469474,
+    "C4": 0.418099,
+    "C6": 0.676104,
+    "O6": -0.409478,
+    "CM": 0.075781,
+    "HM1": 0.038746,
+    "HM2": 0.038746,
+    "CC": 0.848797,
+    "OC1": -0.793674,
+    "OC2": -0.793674
+  },
+  "diffuse_gas_631plusGd": {
+    "fit_report": {
+      "status": "RESP_complete",
+      "group": "modified",
+      "conformers": [
+        "O6CMdG_A_000",
+        "O6CMdG_B_180"
+      ],
+      "atoms_per_conformer": 37,
+      "total_charge_e": -1.0,
+      "all_charge_constraints_passed": true,
+      "per_conformer_quality": [
+        {
+          "model": "O6CMdG_A_000",
+          "RMS_atomic_units": 0.004770502716597167,
+          "relative_RMS": 0.046271005263778496
+        },
+        {
+          "model": "O6CMdG_B_180",
+          "RMS_atomic_units": 0.005612556693671635,
+          "relative_RMS": 0.051237199817423466
+        }
+      ],
+      "pooled_relative_RMS": 0.04885112678934767,
+      "pooled_RMS_atomic_units": 0.005188846066850984,
+      "MD_topology_ready": false
+    },
+    "key_charges": {
+      "N9": -0.360526,
+      "C8": 0.525417,
+      "C4": 0.4322,
+      "C6": 0.749742,
+      "O6": -0.44862,
+      "CM": 0.109251,
+      "HM1": 0.026166,
+      "HM2": 0.026166,
+      "CC": 0.992151,
+      "OC1": -0.865214,
+      "OC2": -0.865214
+    }
+  },
+  "diffuse_pcm_631plusGd": {
+    "fit_report": {
+      "status": "RESP_complete",
+      "group": "modified",
+      "conformers": [
+        "O6CMdG_A_000",
+        "O6CMdG_B_180"
+      ],
+      "atoms_per_conformer": 37,
+      "total_charge_e": -0.9999990000000005,
+      "all_charge_constraints_passed": true,
+      "per_conformer_quality": [
+        {
+          "model": "O6CMdG_A_000",
+          "RMS_atomic_units": 0.004846582194655971,
+          "relative_RMS": 0.04537575979663064
+        },
+        {
+          "model": "O6CMdG_B_180",
+          "RMS_atomic_units": 0.0045570645101911155,
+          "relative_RMS": 0.0400033520459613
+        }
+      ],
+      "pooled_relative_RMS": 0.04272714737024696,
+      "pooled_RMS_atomic_units": 0.0047108354643916875,
+      "MD_topology_ready": false
+    },
+    "key_charges": {
+      "N9": -0.149717,
+      "C8": 0.37044,
+      "C4": 0.281853,
+      "C6": 0.67732,
+      "O6": -0.495731,
+      "CM": 0.142096,
+      "HM1": 0.057985,
+      "HM2": 0.057985,
+      "CC": 1.027123,
+      "OC1": -0.941792,
+      "OC2": -0.941792
+    }
+  },
+  "conclusion": "Negative N9 / positive C8 polarity persists across gas 6-31G(d), gas 6-31+G(d), and PCM 6-31+G(d), confirming it reflects intrinsic through-space carboxylate electrostatic coupling rather than basis truncation; keeping gas HF/6-31G(d) avoids diffuse/PCM carboxylate over-polarization relative to OL21."
+}

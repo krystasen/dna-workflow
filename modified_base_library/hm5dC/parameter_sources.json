@@ -61,5 +61,59 @@
       2
     ],
     "basis": "force-field analogy"
+  },
+  {
+    "section": "DIHE",
+    "target": [
+      "C1",
+      "C1",
+      "CT",
+      "OH"
+    ],
+    "source_file": "scan_c5_pcm.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p) IEFPCM Water"
+    ],
+    "actual_values": [
+      [
+        0.0,
+        180.0,
+        2.0
+      ]
+    ],
+    "reason": "zeroed placeholder preventing double-counting; combined torsion assigned to CA-C1-CT-OH",
+    "basis": "QM relaxed scan fit (B3LYP-D3BJ/6-31G(d,p) IEFPCM)"
+  },
+  {
+    "section": "DIHE",
+    "target": [
+      "CA",
+      "C1",
+      "CT",
+      "OH"
+    ],
+    "source_file": "scan_c5_pcm.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p) IEFPCM Water"
+    ],
+    "actual_values": [
+      [
+        2.390656058868173,
+        180.0,
+        1.0
+      ],
+      [
+        0.24928610230091525,
+        180.0,
+        2.0
+      ],
+      [
+        1.9629066722748423,
+        0.0,
+        3.0
+      ]
+    ],
+    "reason": "3-harmonic symmetric Fourier fit (QM hm5dC C4-C5-CM-OM; RMSE 2.32 -> 0.61 kcal/mol)",
+    "basis": "QM relaxed scan fit (B3LYP-D3BJ/6-31G(d,p) IEFPCM)"
   }
 ]

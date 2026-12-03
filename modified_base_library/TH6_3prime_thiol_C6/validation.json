@@ -1,0 +1,16 @@
+{
+  "library_load": true,
+  "polymer_connections": true,
+  "finite_EM": true,
+  "gromacs_export": true,
+  "energy_comparison": true,
+  "opc_compatibility": true,
+  "trimer_DG5_DG_TH6_charge_e": -1.9999990077322842,
+  "pentamer_DG5_DC_DG_DA_TH6_charge_e": -3.999998991817717,
+  "initial_AMBER_kcal_mol": 452.59871349072597,
+  "EM_AMBER_kcal_mol": -224.38759125928925,
+  "GROMACS_minus_AMBER_kJ_mol": -0.04331750922233368,
+  "opc_waters": 1618,
+  "opc_EM_potential_kJ_mol": -81442.938,
+  "physical_validation": true
+}

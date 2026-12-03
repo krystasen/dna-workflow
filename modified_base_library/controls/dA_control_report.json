@@ -1,0 +1,26 @@
+{
+  "status": "completed",
+  "source_job": "01_dA_reference_opt_esp",
+  "fit_report": {
+    "status": "RESP_complete",
+    "group": "control",
+    "conformers": [
+      "dA_reference"
+    ],
+    "atoms_per_conformer": 31,
+    "total_charge_e": 1.0000000002508003e-06,
+    "all_charge_constraints_passed": true,
+    "per_conformer_quality": [
+      {
+        "model": "dA_reference",
+        "RMS_atomic_units": 0.0032850756684861043,
+        "relative_RMS": 0.20075492059254407
+      }
+    ],
+    "pooled_relative_RMS": 0.20075492059254407,
+    "pooled_RMS_atomic_units": 0.0032850756684861043,
+    "MD_topology_ready": false
+  },
+  "max_abs_diff_vs_OL21_DA_e": 0.187146,
+  "rms_diff_vs_OL21_DA_e": 0.0716061338468989
+}

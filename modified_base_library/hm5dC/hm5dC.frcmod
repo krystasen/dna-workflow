@@ -1,18 +1,20 @@
 Modified DNA local source-traceable parameter patch
 MASS
 
-
 BOND
-
 
 ANGLE
 CA-C1-CT           70.000000 119.700000  parm10.dat:C5 substituted pyrimidine angle; retain OL21 C1 ring type
 C1-CT-OH           77.240000 111.180000  gaff2.dat:conjugated ring-CH2-OH alcohol geometry
 
 DIHE
-
+C1-C1-CT-OH        1    0.00000  180.00000    2.00000  zeroed_placeholder; combined torsion on CA-C1-CT-OH
+CA-C1-CT-OH        1    2.39066  180.00000   -1.00000  QM hm5dC C4-C5-CM-OM n=1
+CA-C1-CT-OH        1    0.24929  180.00000   -2.00000  QM hm5dC C4-C5-CM-OM n=2
+CA-C1-CT-OH        1    1.96291    0.00000    3.00000  QM hm5dC C4-C5-CM-OM n=3
 
 IMPROPER
 CA-C1-C1-CT        1.100000 180.000000 2.000000  ff-nucleic-OL21.frcmod:C5 sp2 planarity after H5 replacement; native substituted-pyrimidine analogy
 
 NONBON
+

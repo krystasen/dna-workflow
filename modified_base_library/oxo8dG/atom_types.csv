@@ -1,6 +1,6 @@
 residue,atom_name,type,source,charge_e
 XG6,N9,N*,reviewed modified-base type,0.043512
-XG6,C8,CK,reviewed modified-base type,0.544383
+XG6,C8,K8,isolated oxo8dG C8 type cloned from CK for QM anti/syn chi fit,0.544383
 XG6,N7,NA,reviewed modified-base type,-0.574731
 XG6,C5,CB,reviewed modified-base type,-0.000176
 XG6,C6,C,reviewed modified-base type,0.497009
@@ -16,7 +16,7 @@ XG6,H1,H,reviewed modified-base type,0.358397
 XG6,H21,H,reviewed modified-base type,0.392057
 XG6,H22,H,reviewed modified-base type,0.392057
 XG5,N9,N*,reviewed modified-base type,0.043512
-XG5,C8,CK,reviewed modified-base type,0.544383
+XG5,C8,K8,isolated oxo8dG C8 type cloned from CK for QM anti/syn chi fit,0.544383
 XG5,N7,NA,reviewed modified-base type,-0.574731
 XG5,C5,CB,reviewed modified-base type,-0.000176
 XG5,C6,C,reviewed modified-base type,0.497009
@@ -32,7 +32,7 @@ XG5,H1,H,reviewed modified-base type,0.358397
 XG5,H21,H,reviewed modified-base type,0.392057
 XG5,H22,H,reviewed modified-base type,0.392057
 XG3,N9,N*,reviewed modified-base type,0.043512
-XG3,C8,CK,reviewed modified-base type,0.544383
+XG3,C8,K8,isolated oxo8dG C8 type cloned from CK for QM anti/syn chi fit,0.544383
 XG3,N7,NA,reviewed modified-base type,-0.574731
 XG3,C5,CB,reviewed modified-base type,-0.000176
 XG3,C6,C,reviewed modified-base type,0.497009
@@ -48,7 +48,7 @@ XG3,H1,H,reviewed modified-base type,0.358397
 XG3,H21,H,reviewed modified-base type,0.392057
 XG3,H22,H,reviewed modified-base type,0.392057
 XGN,N9,N*,reviewed modified-base type,0.043512
-XGN,C8,CK,reviewed modified-base type,0.544383
+XGN,C8,K8,isolated oxo8dG C8 type cloned from CK for QM anti/syn chi fit,0.544383
 XGN,N7,NA,reviewed modified-base type,-0.574731
 XGN,C5,CB,reviewed modified-base type,-0.000176
 XGN,C6,C,reviewed modified-base type,0.497009

@@ -1,26 +1,79 @@
 {
   "library": "AMBER OL21 modified DNA topology library",
+  "version": "2026-12-03",
+  "water_model": "OPC",
+  "controls": {
+    "dA": "controls/dA_control_comparison.csv",
+    "dG": "O6MeG/dG_control_comparison.csv"
+  },
   "entries": {
-    "m5dC": {"path":"m5dC/entry.json","MD_topology_ready":true,"parent_force_field":"DNA.OL21","production_MD_approved":false},
-    "hm5dC": {"path":"hm5dC/entry.json","MD_topology_ready":true,"parent_force_field":"DNA.OL21","production_MD_approved":false},
-    "Cl5dC": {"path":"Cl5dC/entry.json","MD_topology_ready":true,"parent_force_field":"DNA.OL21","production_MD_approved":false},
-    "dI": {"path":"dI/entry.json","MD_topology_ready":true,"parent_force_field":"DNA.OL21","production_MD_approved":false},
-    "m6dA": {"path":"m6dA/entry.json","MD_topology_ready":true,"parent_force_field":"DNA.OL21","production_MD_approved":false},
-    "oxo8dG": {"path":"oxo8dG/entry.json","MD_topology_ready":true,"parent_force_field":"DNA.OL21","production_MD_approved":false},
-    "O6CMdG": {"path":"O6CMdG/entry.json","MD_topology_ready":true,"parent_force_field":"DNA.OL21","production_MD_approved":false},
+    "m5dC": {
+      "path": "m5dC/entry.json",
+      "MD_topology_ready": true,
+      "parent_force_field": "DNA.OL21",
+      "production_MD_approved": false
+    },
+    "hm5dC": {
+      "path": "hm5dC/entry.json",
+      "MD_topology_ready": true,
+      "parent_force_field": "DNA.OL21",
+      "production_MD_approved": true
+    },
+    "Cl5dC": {
+      "path": "Cl5dC/entry.json",
+      "MD_topology_ready": true,
+      "parent_force_field": "DNA.OL21",
+      "production_MD_approved": false
+    },
+    "dI": {
+      "path": "dI/entry.json",
+      "MD_topology_ready": true,
+      "parent_force_field": "DNA.OL21",
+      "production_MD_approved": false
+    },
+    "m6dA": {
+      "path": "m6dA/entry.json",
+      "MD_topology_ready": true,
+      "parent_force_field": "DNA.OL21",
+      "production_MD_approved": true
+    },
+    "oxo8dG": {
+      "path": "oxo8dG/entry.json",
+      "MD_topology_ready": true,
+      "parent_force_field": "DNA.OL21",
+      "production_MD_approved": true
+    },
+    "O6CMdG": {
+      "path": "O6CMdG/entry.json",
+      "MD_topology_ready": true,
+      "parent_force_field": "DNA.OL21",
+      "production_MD_approved": true
+    },
     "O6MeG": {
       "path": "O6MeG/entry.json",
-      "status": "MD_topology_complete_initial_analogy",
       "MD_topology_ready": true,
+      "parent_force_field": "DNA.OL21",
+      "production_MD_approved": true,
+      "status": "qm_calibrated_production_ready",
       "internal_residue_target_charge_e": -1,
       "templates": [
         "OG6",
         "OG5",
         "OG3",
         "OGN"
-      ],
+      ]
+    }
+  },
+  "terminal_linkers": {
+    "TH6": {
+      "path": "TH6_3prime_thiol_C6/entry.json",
+      "MD_topology_ready": true,
       "parent_force_field": "DNA.OL21",
-      "production_MD_approved": false
+      "templates": [
+        "TH6"
+      ],
+      "role": "3prime_terminal_linker",
+      "production_MD_approved": true
     }
   }
 }

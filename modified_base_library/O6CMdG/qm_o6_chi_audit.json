@@ -1,0 +1,21 @@
+{
+  "06_O6CMdG_scan_chi_pcm": {
+    "status": "Normal termination (25/25)",
+    "qm_barrier_kcal_mol": 6.63,
+    "end_closure_kcal_mol": 0.966
+  },
+  "07_O6CMdG_scan_o6_pcm": {
+    "status": "Normal termination (25/25)",
+    "qm_barrier_kcal_mol": 6.35,
+    "inherited_O6MeG_MM_GB_rmse_before_cmcc_kcal_mol": 0.549,
+    "inherited_O6MeG_MM_GB_rmse_after_cmcc_kcal_mol": 0.5547
+  },
+  "08_O6CMdG_scan_cmcc_pcm": {
+    "status": "Calibrated (13/13 complete [0, 180] deg neg branch + 8 unique orig points = 21 unique angles across 360 deg)",
+    "target_quartet": "CA-OS-CT-C",
+    "old_rmse_kcal_mol": 1.7011,
+    "fitted_rmse_kcal_mol": 0.3971,
+    "qm_barrier_kcal_mol": 8.072,
+    "fitted_barrier_kcal_mol": 7.927
+  }
+}

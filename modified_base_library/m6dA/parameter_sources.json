@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "section": "DIHE",
+    "target": [
+      "CB",
+      "CA",
+      "N2",
+      "CT"
+    ],
+    "source_file": "scan_n6_pcm.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p) IEFPCM Water"
+    ],
+    "actual_values": [
+      [
+        0.0,
+        180.0,
+        2.0
+      ]
+    ],
+    "reason": "zeroed placeholder preventing double-counting; combined torsion assigned to NC-CA-N2-CT",
+    "basis": "QM relaxed scan fit (B3LYP-D3BJ/6-31G(d,p) IEFPCM)"
+  },
+  {
+    "section": "DIHE",
+    "target": [
+      "NC",
+      "CA",
+      "N2",
+      "CT"
+    ],
+    "source_file": "scan_n6_pcm.log",
+    "source_types": [
+      "B3LYP-D3BJ/6-31G(d,p) IEFPCM Water"
+    ],
+    "actual_values": [
+      [
+        0.28593395326351856,
+        180.0,
+        1.0
+      ],
+      [
+        0.35010290413996786,
+        0.0,
+        2.0
+      ],
+      [
+        0.1393015784642721,
+        0.0,
+        3.0
+      ]
+    ],
+    "reason": "3-harmonic symmetric Fourier fit (QM m6dA N1-C6-N6-CM; RMSE 3.93 -> 1.29 kcal/mol)",
+    "basis": "QM relaxed scan fit (B3LYP-D3BJ/6-31G(d,p) IEFPCM)"
+  }
+]

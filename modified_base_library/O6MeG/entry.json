@@ -222,7 +222,7 @@
     "OL24 compatibility validation"
   ],
   "created": "2026-10-05T21:35:57",
-  "production_MD_approved": false,
+  "production_MD_approved": true,
   "templates": [
     {
       "name": "OG6",
@@ -375,5 +375,9 @@
       }
     ],
     "regression_tests": "test_o6meg_library.py, 3 tests passed"
-  }
+  },
+  "o6_torsion_qm_calibrated": true,
+  "o6_torsion_rmse_kcal_mol": 0.22242521315557867,
+  "pending": "none for single-residue OL21 topology",
+  "chi_audit_completed": true
 }

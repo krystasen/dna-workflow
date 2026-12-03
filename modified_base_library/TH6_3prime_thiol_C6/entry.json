@@ -1,0 +1,59 @@
+{
+  "id": "TH6",
+  "name": "3'-phosphodiester hexanethiol linker (-PO2--O-(CH2)6-SH)",
+  "parent_force_field": "DNA.OL21",
+  "water_model": "OPC",
+  "template": {
+    "name": "TH6",
+    "atoms": 24,
+    "charge_e": -0.6920989999999998,
+    "head": "P",
+    "tail": null,
+    "attaches_to": "O3' of 3'-terminal nucleotide"
+  },
+  "RESP_charges_status": "real_2conformer_HF_631Gd_MK_RESP",
+  "MD_topology_ready": true,
+  "production_MD_approved": true,
+  "validation": {
+    "library_load": true,
+    "polymer_connections": true,
+    "finite_EM": true,
+    "gromacs_export": true,
+    "energy_comparison": true,
+    "opc_compatibility": true,
+    "trimer_DG5_DG_TH6_charge_e": -1.9999990077322842,
+    "pentamer_DG5_DC_DG_DA_TH6_charge_e": -3.999998991817717,
+    "initial_AMBER_kcal_mol": 452.59871349072597,
+    "EM_AMBER_kcal_mol": -224.38759125928925,
+    "GROMACS_minus_AMBER_kJ_mol": -0.04331750922233368,
+    "opc_waters": 1618,
+    "opc_EM_potential_kJ_mol": -81442.938,
+    "physical_validation": true
+  },
+  "fit_report": {
+    "status": "RESP_complete",
+    "group": "thiol",
+    "conformers": [
+      "trans",
+      "gauche"
+    ],
+    "atoms_per_conformer": 29,
+    "total_charge_e": -0.9999989999999999,
+    "all_charge_constraints_passed": true,
+    "per_conformer_quality": [
+      {
+        "model": "trans",
+        "RMS_atomic_units": 0.0027175362198499837,
+        "relative_RMS": 0.025059321545669904
+      },
+      {
+        "model": "gauche",
+        "RMS_atomic_units": 0.0026516666473310533,
+        "relative_RMS": 0.02399862124306069
+      }
+    ],
+    "pooled_relative_RMS": 0.024532986298564964,
+    "pooled_RMS_atomic_units": 0.0026853129014721066,
+    "MD_topology_ready": false
+  }
+}

@@ -15,8 +15,10 @@ CB-CA-OS          79.0000  119.11000  gaff2.dat:ca-ca-os
 
 DIHE
 NC-CQ-N2-H         1    2.40000  180.00000    2.00000  parm10.dat:X-CA-N2-X
-NC-CA-OS-CT        1    0.90000  180.00000    2.00000  gaff2.dat:X-ca-os-X
-CB-CA-OS-CT        1    1.66000  180.00000    2.00000  gaff2.dat:ca-ca-os-c3
+NC-CA-OS-CT        1    0.00000  180.00000    2.00000  zeroed_placeholder; combined O6 torsion assigned to CB-CA-OS-CT from B3LYP-D3BJ/6-31G(d,p) scan_o6
+CB-CA-OS-CT        1    0.36958    0.00000   -1.00000  QM B3LYP-D3BJ/6-31G(d,p) scan_o6 n=1
+CB-CA-OS-CT        1    4.52266  180.00000   -2.00000  QM B3LYP-D3BJ/6-31G(d,p) scan_o6 n=2
+CB-CA-OS-CT        1    0.40071    0.00000    3.00000  QM B3LYP-D3BJ/6-31G(d,p) scan_o6 n=3
 
 IMPROPER
 N2-NC-CQ-NC           1.10000  180.00000    2.00000  parm10.dat:N2-NA-CA-NC

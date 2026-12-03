@@ -52,23 +52,23 @@
     "per_conformer_quality": [
       {
         "model": "hm5dC_A_060",
-        "RMS_atomic_units": 0.00330848086310944,
-        "relative_RMS": 0.13417229578681236
+        "RMS_atomic_units": 0.0032754047536072838,
+        "relative_RMS": 0.1328309256138474
       },
       {
         "model": "hm5dC_B_180",
-        "RMS_atomic_units": 0.0032942392460995067,
-        "relative_RMS": 0.13034554258600262
+        "RMS_atomic_units": 0.003349736938032692,
+        "relative_RMS": 0.13254145983028506
       }
     ],
-    "pooled_relative_RMS": 0.13222783975807054,
-    "pooled_RMS_atomic_units": 0.003301375872182618,
+    "pooled_relative_RMS": 0.1326828740447189,
+    "pooled_RMS_atomic_units": 0.0033127368625588145,
     "MD_topology_ready": false
   },
   "pending": "long-time physical validation; GUI integration not performed",
   "name": "5-羟甲基胞嘧啶",
   "parent_base": "C",
-  "production_MD_approved": false,
+  "production_MD_approved": true,
   "chemical_state": {
     "nucleoside_charge": 0,
     "multiplicity": 1,
@@ -97,10 +97,10 @@
     "gromacs_export": true,
     "energy_comparison": true,
     "cross_residue_bonds": 2,
-    "polymer_charge_e": -1.9999999935792956,
-    "initial_AMBER_kcal_mol": -26.213139726311454,
-    "EM_AMBER_kcal_mol": -238.06145290155322,
-    "GROMACS_minus_AMBER_kJ_mol": -0.04588080799499039,
+    "polymer_charge_e": -1.9999999937439283,
+    "initial_AMBER_kcal_mol": -23.871867007474407,
+    "EM_AMBER_kcal_mol": -235.72020957242415,
+    "GROMACS_minus_AMBER_kJ_mol": -0.045643592422834445,
     "physical_validation": false,
     "evidence_files": [
       "polymer/build.log",
@@ -114,7 +114,7 @@
     ],
     "opc_compatibility": true,
     "opc_waters": 664,
-    "opc_EM_potential_kJ_mol": -32943.973
+    "opc_EM_potential_kJ_mol": -32849.332
   },
   "chemistry_validation": {
     "id": "hm5dC",
@@ -182,7 +182,33 @@
         "C5'",
         "H5''"
       ]
-    ]
+    ],
+    "validation": {
+      "library_load": true,
+      "polymer_connections": true,
+      "finite_EM": true,
+      "gromacs_export": true,
+      "energy_comparison": true,
+      "cross_residue_bonds": 2,
+      "polymer_charge_e": -1.9999999937439283,
+      "initial_AMBER_kcal_mol": -25.352211706666992,
+      "EM_AMBER_kcal_mol": -237.12079164729118,
+      "GROMACS_minus_AMBER_kJ_mol": -0.04560689794288919,
+      "physical_validation": false,
+      "evidence_files": [
+        "polymer/build.log",
+        "polymer/test.prmtop",
+        "polymer/em.out",
+        "polymer/energy.top",
+        "polymer/energy.log",
+        "opc/build.log",
+        "opc/em.tpr",
+        "opc/em.log"
+      ],
+      "opc_compatibility": true,
+      "opc_waters": 664,
+      "opc_EM_potential_kJ_mol": -32725.059
+    }
   },
   "geometry_source": "/mnt/d/data/DNA DoS/computation/DNA_adducts_OL21_20261008/build_20261012/projects/hm5dC/models/hm5dC_A_060",
   "geometry_file": "nucleoside.xyz",
@@ -195,5 +221,12 @@
     "library": "hm5dC.lib",
     "parameters": "hm5dC.frcmod",
     "load_file": "leaprc.hm5dC"
-  }
+  },
+  "repair_20261129": {
+    "ch2_equivalence_fixed": true,
+    "HM1_charge_e": 0.042779,
+    "HM2_charge_e": 0.042779,
+    "pooled_relative_RMS": 0.1326828740447189
+  },
+  "qm_dihedral_calibrated": true
 }

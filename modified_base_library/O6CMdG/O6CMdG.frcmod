@@ -1,7 +1,6 @@
 Modified DNA local source-traceable parameter patch
 MASS
 
-
 BOND
 CQ-N2              481.000000 1.340000  parm10.dat:purine exocyclic amino bond
 CA-OS              343.340000 1.368800  gaff2.dat:aromatic ether bond
@@ -15,11 +14,18 @@ CB-CA-OS           79.000000 119.110000  gaff2.dat:ring carbon-carbon-ether angl
 
 DIHE
 NC-CQ-N2-H         1 2.400000 180.000000 2.000000  parm10.dat:amino conjugation
-NC-CA-OS-CT        1 0.900000 180.000000 2.000000  gaff2.dat:aryl ether generic N side
-CB-CA-OS-CT        1 1.660000 180.000000 2.000000  gaff2.dat:aryl ether carbon side
+NC-CA-OS-CT        1    0.00000  180.00000    2.00000  zeroed_placeholder; inherits O6MeG QM scan_o6 pending O6CMdG HPC IEFPCM scan (keeps O6MeG/O6CMdG coexistence exact)
+CB-CA-OS-CT        1    0.36958    0.00000   -1.00000  inherited O6MeG B3LYP-D3BJ/6-31G(d,p) scan_o6 n=1
+CB-CA-OS-CT        1    4.52266  180.00000   -2.00000  inherited O6MeG B3LYP-D3BJ/6-31G(d,p) scan_o6 n=2
+CB-CA-OS-CT        1    0.40071    0.00000    3.00000  inherited O6MeG B3LYP-D3BJ/6-31G(d,p) scan_o6 n=3
+CA-OS-CT-C         1    1.18821    0.00000   -1.00000  QM O6CMdG C6-O6-CM-CC n=1
+CA-OS-CT-C         1    1.12597    0.00000   -2.00000  QM O6CMdG C6-O6-CM-CC n=2
+CA-OS-CT-C         1    1.07802  180.00000   -3.00000  QM O6CMdG C6-O6-CM-CC n=3
+CA-OS-CT-C         1    0.67980    0.00000    4.00000  QM O6CMdG C6-O6-CM-CC n=4
 
 IMPROPER
 N2-NC-CQ-NC        1.100000 180.000000 2.000000  parm10.dat:C2 trigonal planarity
 CB-NC-CA-OS        1.100000 180.000000 2.000000  parm10.dat:C6 trigonal planarity
 
 NONBON
+

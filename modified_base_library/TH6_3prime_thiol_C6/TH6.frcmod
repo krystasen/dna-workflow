@@ -1,0 +1,13 @@
+3-prime hexanethiol linker TH6 uses native parm10.dat + ff-nucleic-OL21.frcmod parameters; zero extra terms needed
+MASS
+
+BOND
+
+ANGLE
+
+DIHE
+
+IMPROPER
+
+NONBON
+
