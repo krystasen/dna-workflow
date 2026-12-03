@@ -1,0 +1,48 @@
+name: Release Portable Archive
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Build portable zip and SHA256 checksums
+        run: python package_release.py --version "${GITHUB_REF_NAME}"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s\n' \
+            "## DNA Workflow Workbench ${GITHUB_REF_NAME}" \
+            "" \
+            "### Highlights" \
+            "- **Portable Deployment**: Added \`runtime_config.py\`, \`pyproject.toml\`, \`requirements-workflow.txt\`, \`requirements-dos.txt\`, Windows one-click installer (\`install.ps1\`), and WSL2 AmberTools/GROMACS setup script (\`setup_wsl.sh\`)." \
+            "- **Dual Human + AI Interface**: Includes both the local Web GUI (\`dna_workflow/launch_gui.ps1\`) and zero-dependency AI MCP stdio server (\`dna_workflow/mcp_server.py\`) backed by the same \`gui_server.App\` engine." \
+            "- **OL21 + OPC Modified DNA Library (v2026-12-03)**: 8 modified nucleobases (\`O6MeG\`, \`oxo8dG\`, \`m6dA\`, \`hm5dC\`, \`O6CMdG\` with QM-calibrated torsion fits, plus \`m5dC\`, \`Cl5dC\`, \`dI\`) and 3'-thiol-C6 linker \`TH6\`, all coexistence-verified." \
+            "" \
+            "### Quick Install (Windows + WSL2)" \
+            "1. Download and extract \`dna-workflow-${GITHUB_REF_NAME}-portable.zip\`." \
+            "2. Run in PowerShell: \`powershell -ExecutionPolicy Bypass -File .\\install.ps1\`" \
+            "3. Run inside WSL2 Ubuntu (if AmberTools/GROMACS is not yet configured): \`bash setup_wsl.sh\`" \
+            "4. Launch GUI (\`dna_workflow\\Start DNA Workflow.cmd\`) or copy the printed MCP JSON config." \
+            > /tmp/release_notes.md
+          gh release create "${GITHUB_REF_NAME}" dist/*.zip dist/SHA256SUMS.txt \
+            --title "DNA Workflow ${GITHUB_REF_NAME} (Web GUI + AI MCP + OL21 Modified Base Library)" \
+            --notes-file /tmp/release_notes.md

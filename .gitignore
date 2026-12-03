@@ -4,6 +4,9 @@
 !/.github/
 /.github/*
 !/.github/README.md
+!/.github/workflows/
+/.github/workflows/*
+!/.github/workflows/release.yml
 !/pyproject.toml
 !/requirements-workflow.txt
 !/requirements-dos.txt
